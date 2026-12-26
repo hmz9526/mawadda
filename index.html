@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقياس الخليفة وسكنه — تقييم التوافق للزواج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #1b3b4b;
+    --primary-2: #28536b;
+    --accent: #a67c37;
+    --accent-soft: #f5eedf;
+    --border: #e5e0d5;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --orange: #b45309;
+    --orange-bg: #fef3c7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(27, 59, 75, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    padding-bottom: 84px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0; }
+  .brand p { font-size: 0.78rem; opacity: 0.85; }
+  .desktop-nav { display: none; gap: 6px; }
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.85);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .nav-btn.active, .nav-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+  main { max-width: 860px; margin: 0 auto; padding: 18px 14px 28px; }
+  .view { display: none; animation: fadeIn 0.25s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .hero {
+    background: linear-gradient(135deg, #1b3b4b 0%, #244d61 65%, #345f74 100%);
+    color: #fff;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
+  .hero p { font-size: 0.95rem; opacity: 0.92; margin-bottom: 14px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .scale-card {
+    border-top: 4px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .scale-card.men { border-top-color: var(--primary); }
+  .scale-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
+  .scale-card .meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+  .scale-card ul { padding-right: 18px; margin-bottom: 16px; font-size: 0.9rem; color: #334155; }
+  .scale-card li { margin-bottom: 4px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.18s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-2); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #8f6829; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+  .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-danger { background: var(--red-bg); color: var(--red); }
+  .btn-sm { padding: 7px 12px; font-size: 0.84rem; }
+  .btn-block { width: 100%; }
+
+  /* Progress & Quiz */
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .step-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .progress-track {
+    height: 10px;
+    background: #e7e2d7;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    transition: width 0.3s ease;
+  }
+  .q-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .q-card.missing { border-color: var(--red); background: #fff8f8; }
+  .q-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+  .q-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-left: 8px;
+  }
+  .q-hint { font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+    background: #fcfbf9;
+    font-size: 0.93rem;
+  }
+  .opt-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-item.selected { border-color: var(--primary); background: #eef4f7; font-weight: 700; }
+  .opt-item input { margin-top: 5px; accent-color: var(--primary); width: 17px; height: 17px; flex-shrink: 0; }
+  .other-input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .field-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .text-input {
+    flex: 1;
+    min-width: 190px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    background: #fff;
+  }
+
+  /* Results */
+  .result-hero {
+    text-align: center;
+    padding: 24px 18px;
+  }
+  .gauge-wrap { position: relative; width: 170px; height: 170px; margin: 0 auto 12px; }
+  .gauge-wrap svg { transform: rotate(-90deg); width: 170px; height: 170px; }
+  .gauge-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .gauge-pct { font-size: 2.1rem; font-weight: 800; line-height: 1.1; }
+  .gauge-sub { font-size: 0.78rem; color: var(--muted); }
+  .tier-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    margin: 6px 0 10px;
+  }
+  .t-green { background: var(--green-bg); color: var(--green); }
+  .t-orange { background: var(--orange-bg); color: var(--orange); }
+  .t-red { background: var(--red-bg); color: var(--red); }
+
+  .alert-box {
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    text-align: right;
+  }
+  .alert-red { background: var(--red-bg); border: 1.5px solid #fca5a5; color: #7f1d1d; }
+  .alert-warn { background: var(--orange-bg); border: 1.5px solid #fcd34d; color: #78350f; }
+  .alert-info { background: #e0f2fe; border: 1.5px solid #7dd3fc; color: #0c4a6e; }
+  .alert-box h4 { font-size: 0.98rem; margin-bottom: 6px; }
+  .alert-box ul { padding-right: 18px; font-size: 0.88rem; }
+  .alert-box li { margin-bottom: 4px; }
+
+  .axis-row { margin-bottom: 14px; }
+  .axis-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; }
+  .axis-bar { height: 12px; background: #eae5db; border-radius: 999px; overflow: hidden; }
+  .axis-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+
+  .actions-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+  /* History & Backup */
+  .history-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #fcfbf9;
+  }
+  .backup-banner {
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+
+  /* Reference Accordion */
+  .acc-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .acc-head {
+    width: 100%;
+    background: #fff;
+    border: none;
+    padding: 15px 18px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: right;
+  }
+  .acc-head:hover { background: var(--accent-soft); }
+  .acc-body {
+    display: none;
+    padding: 0 18px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: #334155;
+  }
+  .acc-item.open .acc-body { display: block; padding-top: 14px; }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-arrow { transition: 0.2s; font-size: 0.9rem; color: var(--accent); }
+  .acc-body ul, .acc-body ol { padding-right: 20px; margin-top: 6px; }
+  .acc-body li { margin-bottom: 6px; }
+
+  /* Mobile Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px 8px;
+    z-index: 60;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .bnav-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .bnav-btn span.ico { font-size: 1.2rem; line-height: 1.2; }
+  .bnav-btn.active { color: var(--primary); background: var(--accent-soft); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    z-index: 999;
+    display: none;
+  }
+
+  @media (min-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .desktop-nav { display: flex; }
+    .bottom-nav { display: none; }
+    body { padding-bottom: 24px; }
+  }
+
+  /* Clean A4 PDF Print */
+  @media print {
+    header, .bottom-nav, .no-print, .toast { display: none !important; }
+    body { background: #fff; padding: 0; }
+    main { max-width: 100%; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    .view { display: none !important; }
+    #view-results { display: block !important; }
+    .print-only-header { display: block !important; text-align: center; margin-bottom: 14px; border-bottom: 2px solid #1b3b4b; padding-bottom: 10px; }
+  }
+  .print-only-header { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>مقياس الخليفة وسكنه</h1>
+      <p>أداة تقييم التوافق للزواج على منهج القوامة والسكن</p>
+    </div>
+    <nav class="desktop-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+      <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">الاختبار</button>
+      <button class="nav-btn" data-tab="results" onclick="switchTab('results')">النتائج والمحفوظات</button>
+      <button class="nav-btn" data-tab="library" onclick="switchTab('library')">مكتبة المنهج</button>
+    </nav>
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<main>
+  <!-- TAB 1: HOME -->
+  <section id="view-home" class="view active">
+    <div class="card hero">
+      <h2>هل تتوافق رؤيتكما لبناء أسرة مستقرة؟</h2>
+      <p>مقياس عملي مبني على أصول <strong>القوامة والسكن والتخادم التكاملي</strong>، يساعد المقبلين على الزواج على تقييم الطرف الآخر أو تقييم أنفسهم بوضوح وموضوعية قبل اتخاذ قرار الارتباط.</p>
+      <div class="pill-row">
+        <span class="pill">🔒 خصوصية تامة (لا تُرسل إجاباتك لأي خادم)</span>
+        <span class="pill">📊 تحليل تفصيلي لـ 6 محاور</span>
+        <span class="pill">🚩 كشف تلقائي للخطوط الحمراء</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--primary);margin-bottom:8px;font-size:1rem;">كيف يعمل المقياس؟</h3>
+      <p style="font-size:0.9rem;color:#334155;">
+        اختر أحد المقياسين أدناه. يمكنك استخدامه <strong>للتقييم الذاتي</strong> أو لتقييم <strong>الخطيب / المخطوبة</strong> بناءً على إجاباته ومواقفه الواضحة. تحفظ إجاباتك تلقائيًا على جهازك حتى لا تضيع أثناء الإجابة، ويمكنك في النهاية نسخ ملخص للواتساب أو طباعة تقرير PDF.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card scale-card">
+        <div>
+          <h3>1. مقياس توافق المرأة للزواج</h3>
+          <div class="meta">42 سؤالًا • 6 محاور • 8 خطوط حمراء جوهرية</div>
+          <ul>
+            <li>رؤيتها للزواج، الأمومة، والقرار في البيت</li>
+            <li>قبول القوامة، الطاعة بالمعروف، وحسم القرار</li>
+            <li>المهام المنزلية، الحقوق الزوجية، والموقف من النسوية</li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn btn-accent btn-block" onclick="startTest('women', false)">بدء اختبار المرأة (42 سؤالًا)</button>
+          <button id="resume-women" class="btn btn-outline btn-block btn-sm" style="margin-top:8px;display:none;" onclick="startTest('women', true)">استكمال الاختبار السابق ↺</button>
+        </div>
+      </div>
+
+      <div class="card scale-card men">
+        <div>
+          <h3>2. مقياس جاهزية الرجل للقوامة</h3>
+          <div class="meta">36 سؤالًا • 6 محاور • 8 خطوط حمراء (التفريط والطغيان)</div>
+          <ul>
+            <li>فهم القوامة كمسؤولية وتكليف لا تسلط</li>
+            <li>الإنفاق الكامل وتفريغ الزوجة للأسرة</li>
+            <li>الرفق بالقوارير، الغيرة الشرعية، وبناء الهرم الأسري</li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn btn-primary btn-block" onclick="startTest('men', false)">بدء اختبار الرجل (36 سؤالًا)</button>
+          <button id="resume-men" class="btn btn-outline btn-block btn-sm" style="margin-top:8px;display:none;" onclick="startTest('men', true)">استكمال الاختبار السابق ↺</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ -->
+  <section id="view-quiz" class="view">
+    <div id="quiz-empty" class="card" style="text-align:center;padding:34px 18px;">
+      <p style="margin-bottom:14px;color:var(--muted);">لم تختر اختبارًا بعد. اختر أحد المقياسين للبدء:</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+        <button class="btn btn-accent" onclick="startTest('women', false)">اختبار توافق المرأة (42 سؤالًا)</button>
+        <button class="btn btn-primary" onclick="startTest('men', false)">اختبار جاهزية الرجل (36 سؤالًا)</button>
+      </div>
+    </div>
+
+    <div id="quiz-container" style="display:none;">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2 id="quiz-title" style="font-size:1.15rem;color:var(--primary);"></h2>
+            <div id="quiz-sec-name" style="font-size:0.9rem;color:var(--accent);font-weight:700;"></div>
+          </div>
+          <span id="quiz-step-badge" class="step-badge"></span>
+        </div>
+        <div class="progress-track"><div id="quiz-progress" class="progress-fill" style="width:0%"></div></div>
+        <div class="field-row">
+          <input type="text" id="eval-label" class="text-input" placeholder="تسمية اختيارية للحفظ المحلي (مثلاً: تقييم ذاتي / خيار 1)" oninput="saveDraft()">
+          <button class="btn btn-outline btn-sm" onclick="resetCurrentTest()">إعادة من البداية</button>
+        </div>
+      </div>
+
+      <div id="questions-wrap"></div>
+
+      <div class="quiz-nav">
+        <button id="btn-prev" class="btn btn-outline" onclick="prevSection()">→ القسم السابق</button>
+        <button id="btn-next" class="btn btn-primary" onclick="nextSection()">القسم التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RESULTS & SAVED HISTORY -->
+  <section id="view-results" class="view">
+    <div class="print-only-header">
+      <h2>تقرير مقياس الخليفة وسكنه للتوافق الزوجي</h2>
+      <p id="print-meta" style="font-size:0.85rem;color:#475569;"></p>
+    </div>
+
+    <div id="current-result-wrap"></div>
+
+    <div id="backup-reminder" class="backup-banner no-print" style="display:none;">
+      <span>💾 <strong>تذكير بالنسخ الاحتياطي:</strong> لديك عدة تقييمات محفوظة على هذا المتصفح. يُنصح بتصدير نسخة احتياطية (JSON) حتى لا تفقدها عند مسح بيانات المتصفح.</span>
+      <button class="btn btn-accent btn-sm" onclick="exportJSON()">تنزيل نسخة الآن</button>
+    </div>
+
+    <div class="card no-print">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h3 style="color:var(--primary);font-size:1.05rem;">📂 سجل التقييمات المحفوظة على جهازك</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="exportJSON()">تصدير JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">تصدير CSV</button>
+          <label class="btn btn-outline btn-sm" style="margin:0;">
+            استيراد JSON
+            <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)">
+          </label>
+        </div>
+      </div>
+      <div id="history-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: REFERENCE LIBRARY (#3) -->
+  <section id="view-library" class="view">
+    <div class="card">
+      <h2 style="color:var(--primary);font-size:1.2rem;margin-bottom:6px;">📚 مكتبة المنهج المختصرة</h2>
+      <p style="font-size:0.9rem;color:var(--muted);">خلاصة المبادئ التي بُني عليها المقياس ومعايير التنقيط والخطوط الحمراء، مستخلصة من كتاب <strong>«آدم وحواء: الخليفة وسكنه»</strong> وقواعد القوامة السبع.</p>
+    </div>
+    <div id="library-wrap"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span>الرئيسية</span></button>
+  <button class="bnav-btn" data-tab="quiz" onclick="switchTab('quiz')"><span class="ico">📝</span><span>الاختبار</span></button>
+  <button class="bnav-btn" data-tab="results" onclick="switchTab('results')"><span class="ico">📊</span><span>النتائج</span></button>
+  <button class="bnav-btn" data-tab="library" onclick="switchTab('library')"><span class="ico">📚</span><span>المنهج</span></button>
+</nav>
+
+<script>
+/* =========================================================================
+   OPTIONAL ANONYMOUS GOOGLE SHEET COUNTER
+   Paste your Apps Script Web App (/exec) URL below, or leave "" to run offline.
+   ========================================================================= */
+const STATS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwyqjo_5yrs_EaG53bD5JtCu6PN2aFSBA7-JwfiEPq0j4AqnkoK3jMRvX4RL0nAQu7g/exec";
+
+const STORAGE_KEYS = {
+  HISTORY: 'khalifa_scale_history_v1',
+  DRAFT_W: 'khalifa_scale_draft_women_v1',
+  DRAFT_M: 'khalifa_scale_draft_men_v1',
+  LAST_BACKUP: 'khalifa_scale_last_backup_v1'
+};
+
+/* =========================================================================
+   SCALES DATA (EXACT 42 WOMEN QUESTIONS + 36 MEN QUESTIONS)
+   ========================================================================= */
+const SCALES = {
+  women: {
+    id: 'women',
+    title: 'مقياس توافق المرأة للزواج',
+    maxScore: 127,
+    sections: [
+      { id: 1, name: 'القسم الأول: رؤيتك للزواج', max: 8 },
+      { id: 2, name: 'القسم الثاني: الزواج والعمل', max: 24 },
+      { id: 3, name: 'القسم الثالث: القوامة والطاعة والقرار', max: 37 },
+      { id: 4, name: 'القسم الرابع: المهام المنزلية والإنفاق والأبناء', max: 23 },
+      { id: 5, name: 'القسم الخامس: الحقوق الزوجية والخلافات والطلاق', max: 21 },
+      { id: 6, name: 'القسم السادس: آراء وأفكار', max: 14 }
+    ],
+    tiers: [
+      { min: 85, cls: 't-green', name: 'توافق ممتاز (نموذج القوامة والسكن)', advice: 'انسجام قوي جدًا مع الفطرة ومنظومة القوامة والقرار في البيت. يُنصح بالانتقال للتحقق من الجوانب العملية والخلقية والأسرية.' },
+      { min: 70, cls: 't-green', name: 'توافق جيد جدًا (مع نقاط للنقاش)', advice: 'أساس سليم ومشجع، مع بعض التفاصيل التطبيقية أو التنبيهات التي يحسن الاتفاق عليها بوضوح قبل العقد.' },
+      { min: 55, cls: 't-orange', name: 'توافق متوسط (يحتاج حوارًا جادًا)', advice: 'مزيج بين القبول الفطري وبعض التأثرات المعاصرة؛ راجع المحاور الأقل درجة وتحقق هل هي قناعات راسخة أم قابلة للتصحيح.' },
+      { min: 40, cls: 't-red', name: 'توافق ضعيف (تعارض في الأسس)', advice: 'وجود خلافات جوهرية في القوامة أو العمل أو الأدوار الأسرية قد تسبب صراعًا مستمرًا بعد الزواج.' },
+      { min: 0,  cls: 't-red', name: 'غير متوافقة مع هذا المنهج', advice: 'رؤية مختلفة جذريًا تميل إلى نموذج الشراكة أو الفكر النسوي ولا تنسجم مع معايير هذا المقياس.' }
+    ],
+    questions: [
+      // S1 (8)
+      { id: 'w1', s: 1, max: 3, text: 'هل الزواج:', opts: [
+        { t: 'ضرورة إنسانية', p: 3 },
+        { t: 'شيء جميل لكنه ليس ضروري', p: 1 },
+        { t: 'العزوبية أفضل في بعض الأحيان', p: 0 }
+      ]},
+      { id: 'w2', s: 1, max: 2, text: 'أفضل سن للزواج:', opts: [
+        { t: '16 سنة', p: 2 },
+        { t: '18 سنة', p: 2 },
+        { t: '20 سنة', p: 2 },
+        { t: '24 سنة', p: 1 },
+        { t: 'بعد الانتهاء من الدراسة والحصول على وظيفة', p: 0 },
+        { t: 'في أي وقت يتيسر الزوج المناسب', p: 2 }
+      ]},
+      { id: 'w3', s: 1, max: 3, text: 'نجاح المرأة في:', opts: [
+        { t: 'أن تكون زوجة صالحة', p: 3 },
+        { t: 'أن تحقق ذاتها', p: 0 },
+        { t: 'أن تكون زوجة صالحة وتحقق ذاتها', p: 1 }
+      ]},
+
+      // S2 (24)
+      { id: 'w4', s: 2, max: 4, text: 'قال تعالى {وقرن في بيوتكن}:', opts: [
+        { t: 'الأفضل للمرأة أن تجلس في بيتها', p: 4 },
+        { t: 'هذه الآية خاصة بأزواج النبي صلى الله عليه وآله وسلم', p: 0, warn: 'حصر آية {وقرن في بيوتكن} في أمهات المؤمنين يُعد تنبيهًا منهجيًا مهمًا.' },
+        { t: 'لا أعلم', p: 1 }
+      ]},
+      { id: 'w5', s: 2, max: 4, text: 'ماذا تفضلين؟', opts: [
+        { t: 'زواج مستقر بدون وظيفة', p: 4 },
+        { t: 'زواج مستقر ووظيفة', p: 1 },
+        { t: 'وظيفة مستقرة أهم من الزواج', p: 0, redFlag: 'تفضيل الوظيفة المستقرة على الزواج (س5)' },
+        { t: 'أخرى', p: 1, other: true, note: 'تم اختيار إجابة حرة في سؤال التفضيل بين الزواج والوظيفة (تحتاج مراجعة يدوية).' }
+      ]},
+      { id: 'w6', s: 2, max: 3, text: 'العمل بالنسبة للمرأة:', opts: [
+        { t: 'تحقيق للذات', p: 0 },
+        { t: 'إرهاق نفسي وجسدي وتضييع للأسرة', p: 3 },
+        { t: 'ضرورة اجتماعية', p: 0 },
+        { t: 'على حسب طبيعة العمل', p: 2 }
+      ]},
+      { id: 'w7', s: 2, max: 3, text: 'تحقيق ذات المرأة يكون من خلال الزواج وتربية الأبناء:', opts: [
+        { t: 'أتفق بشدة', p: 3 },
+        { t: 'أتفق', p: 2 },
+        { t: 'لا أتفق', p: 0 },
+        { t: 'يمكن للمرأة أن تجمع بين وظيفة الأمومة ويكون لها دور فعال في المجتمع', p: 1 }
+      ]},
+      { id: 'w8', s: 2, max: 4, text: 'زوجك يرغب في أن تتركي العمل:', opts: [
+        { t: 'أقبل بدون شروط', p: 4 },
+        { t: 'أقبل بشرط أن يوفر لي نفس المزايا', p: 1 },
+        { t: 'لا أقبل أن أتخلى عن عملي', p: 0, redFlag: 'رفض ترك العمل إذا رغب الزوج في ذلك (س8)' }
+      ]},
+      { id: 'w9', s: 2, max: 3, text: 'المرأة التي لا تعمل عالة على الزوج:', opts: [
+        { t: 'أتفق بشدة', p: 0 },
+        { t: 'أتفق', p: 0 },
+        { t: 'لا أتفق', p: 2 },
+        { t: 'لا أتفق بشدة', p: 3 }
+      ]},
+      { id: 'w10', s: 2, max: 3, text: 'يمكن للطفل أن يعيش أفضل إذا كانت أمه متفرغة له:', opts: [
+        { t: 'أتفق بشدة', p: 3 },
+        { t: 'أتفق', p: 2 },
+        { t: 'ليس بالضرورة', p: 0 }
+      ]},
+
+      // S3 (37)
+      { id: 'w11', s: 3, max: 4, text: 'الزوج هو القوام على الأسرة:', opts: [
+        { t: 'أتفق بشدة', p: 4 },
+        { t: 'أتفق', p: 3 },
+        { t: 'أحتاج إلى مزيد من التفاصيل', p: 1 },
+        { t: 'لا أتفق', p: 0, redFlag: 'رفض مبدأ قوامة الزوج على الأسرة (س11)' }
+      ]},
+      { id: 'w12', s: 3, max: 4, text: 'من هو صاحب القرار النهائي في الأسرة؟', opts: [
+        { t: 'الزوج', p: 4 },
+        { t: 'يمكن للزوجة أن تتخذ القرار إذا رأت أنه المصلحة', p: 0, redFlag: 'منازعة الزوج في حق القرار النهائي للأسرة (س12)' }
+      ]},
+      { id: 'w13', s: 3, max: 4, text: 'طاعة الزوج فضيلة دينية:', opts: [
+        { t: 'أتفق بشدة', p: 4 },
+        { t: 'أتفق', p: 3 },
+        { t: 'لا أتفق', p: 0, redFlag: 'إنكار كون طاعة الزوج فضيلة دينية (س13)' },
+        { t: 'على حسب الزوج', p: 1 }
+      ]},
+      { id: 'w14', s: 3, max: 2, text: 'الاحترام أهم من الحب:', opts: [
+        { t: 'أتفق', p: 2 },
+        { t: 'لا أتفق', p: 0 }
+      ]},
+      { id: 'w15', s: 3, max: 4, text: 'اختلفتِ مع زوجك في اختيار المدرسة المناسبة لطفلك، هو يريد مدرسة -أ- وأنت تريدين مدرسة -ب-، ما الحل؟', opts: [
+        { t: 'نتناقش ويحاول أن يقنع كل منا الطرف الآخر', p: 1 },
+        { t: 'أتنازل طاعة لزوجي', p: 4 },
+        { t: 'ننظر إلى رغبة الطفل', p: 0, warn: 'تقديم رغبة الطفل عند اختلاف الأبوين مؤشر على "الهرم الأسري المقلوب" (س15).' },
+        { t: 'نأخذ برأي طرف ثالث', p: 0 }
+      ]},
+      { id: 'w16', s: 3, max: 2, text: 'أخطأ زوجك خطأ فادحًا:', opts: [
+        { t: 'أواجهه بخطئه', p: 0 },
+        { t: 'أحاول أن أوصل إليه الفكرة بطريقة لبقة', p: 2 }
+      ]},
+      { id: 'w17', s: 3, max: 2, text: 'كيف أقنع زوجي بتلبية طلبي؟', opts: [
+        { t: 'أختار الوقت المناسب', p: 2 },
+        { t: 'أطلب ما أحتاجه', p: 1 },
+        { t: 'لا أحب أن أطلب من زوجي', p: 0 }
+      ]},
+      { id: 'w18', s: 3, max: 3, text: 'يرفض زوجك أن تأتي أختك إلى بيته:', opts: [
+        { t: 'لا يحق له ذلك', p: 0 },
+        { t: 'يحق لي أن أرفض أخته كذلك', p: 0 },
+        { t: 'هو بيته ومن حقه أن يرفض', p: 3 }
+      ]},
+      { id: 'w19', s: 3, max: 3, text: 'إذا رفض زوجك أن تذهبي عند أهلك ولم يذكر لك مبررًا مقنعًا:', opts: [
+        { t: 'لن أذهب عند أهلي', p: 3 },
+        { t: 'سأطلب منه المبرر المقنع', p: 1 },
+        { t: 'ليس من حقه أن يمنعني دون مبرر', p: 0 }
+      ]},
+      { id: 'w20', s: 3, max: 3, text: 'من حق الزوج أن يتدخل في لباس زوجته (ما لم يأمر بمعصية):', opts: [
+        { t: 'أتفق', p: 3 },
+        { t: 'لا أتفق', p: 0 }
+      ]},
+      { id: 'w21', s: 3, max: 3, text: 'إذا طلب زوجي أن ألبس النقاب:', opts: [
+        { t: 'أوافق', p: 3 },
+        { t: 'لا أوافق', p: 0 },
+        { t: 'نتحاور في الأمر', p: 1 }
+      ]},
+      { id: 'w22', s: 3, max: 3, text: 'يخرج الزوج لقضاء وقت مع أصدقائه:', opts: [
+        { t: 'يمكنني أنا أيضًا أن أخرج مع صديقاتي', p: 0 },
+        { t: 'يمكنه فعل ذلك', p: 3 },
+        { t: 'الزواج ارتباط وعليه مراعاة ذلك', p: 1 }
+      ]},
+
+      // S4 (23)
+      { id: 'w23', s: 4, max: 3, text: 'الإنفاق على البيت من مهام:', opts: [
+        { t: 'الزوج', p: 3 },
+        { t: 'الزوجة', p: 0 },
+        { t: 'يمكن أن يتعاونا', p: 1 }
+      ]},
+      { id: 'w24', s: 4, max: 3, text: 'أحتاج لمبلغ من المال:', opts: [
+        { t: 'سأطلبه من زوجي دون حرج', p: 3 },
+        { t: 'سأشعر بالحرج', p: 1 },
+        { t: 'لا أقبل أن أكون عالة على زوجي', p: 0 }
+      ]},
+      { id: 'w25', s: 4, max: 3, text: 'ينفق زوجك مبلغًا من المال على أمه أو إخوته:', opts: [
+        { t: 'يحق له ذلك', p: 3 },
+        { t: 'يحق له ذلك بعد أن يكون قد وفر للأسرة احتياجاتها', p: 2 }
+      ]},
+      { id: 'w26', s: 4, max: 2, text: 'أم الزوج لها فضل واحترام:', opts: [
+        { t: 'أتفق', p: 2 },
+        { t: 'على حسب معاملتها لي', p: 0 }
+      ]},
+      { id: 'w27', s: 4, max: 3, text: 'الطبخ والكنس وترتيب البيت، من مهام:', opts: [
+        { t: 'الزوجة', p: 3 },
+        { t: 'الزوج', p: 0 },
+        { t: 'كلاهما', p: 0 }
+      ]},
+      { id: 'w28', s: 4, max: 2, text: 'هل أطبخ لضيوف زوجي؟', opts: [
+        { t: 'نعم', p: 2 },
+        { t: 'لا', p: 0 },
+        { t: 'أحيانًا', p: 1 }
+      ]},
+      { id: 'w29', s: 4, max: 2, text: 'كانت كلما دخل زوجها، تحضر له الماء الدافئ وتدلك رجليه، ما رأيك في هذه المرأة؟', opts: [
+        { t: 'أنا معجبة بهذه المرأة وأعتبرها امرأة رائعة', p: 2 },
+        { t: 'لا يعجبني هذا النوع من العلاقة', p: 0 }
+      ]},
+      { id: 'w30', s: 4, max: 3, text: 'تغيير ملابس الطفل وتنظيفه والسهر معه في الليل من مهام:', opts: [
+        { t: 'الزوج', p: 0 },
+        { t: 'الزوجة', p: 3 },
+        { t: 'كلاهما', p: 1 }
+      ]},
+      { id: 'w31', s: 4, max: 2, text: 'زوجك يريد عددًا كبيرًا من الأبناء:', opts: [
+        { t: 'لا مانع', p: 2 },
+        { t: 'من الصعب تربية عدد كبير في هذه الظروف', p: 0 }
+      ]},
+
+      // S5 (21)
+      { id: 'w32', s: 5, max: 4, text: 'زوجك يرغب في العلاقة الجنسية وأنت لا تشعرين بالرغبة:', opts: [
+        { t: 'سأبين له عدم رغبتي وأرفض', p: 0, redFlag: 'رفض تلبية رغبة الزوج في العلاقة الزوجية دون عذر شرعي (س32)' },
+        { t: 'سألبي رغبته', p: 4 },
+        { t: 'أتحفظ عن الجواب', p: 1, note: 'التحفظ عن الإجابة في سؤال العلاقة الخاصة (س32) قد يكون بدافع الحياء الفطري قبل الزواج.' }
+      ]},
+      { id: 'w33', s: 5, max: 2, text: 'اكتشفت أن زوجي لا يهتم بي:', opts: [
+        { t: 'أعامله بالمثل', p: 0 },
+        { t: 'أحسن من سلوكي', p: 2 },
+        { t: 'أحاوره لأضع النقاط على الحروف', p: 1 }
+      ]},
+      { id: 'w34', s: 5, max: 3, text: 'تنتهي العلاقة الزوجية إذا انتهى الحب بين الزوجين:', opts: [
+        { t: 'أتفق', p: 0 },
+        { t: 'لا أتفق', p: 3 }
+      ]},
+      { id: 'w35', s: 5, max: 3, text: 'في خلاف شديد مع الزوج، قامت الزوجة بجمع ملابسها ومغادرة البيت:', opts: [
+        { t: 'قرار سليم', p: 0 },
+        { t: 'قرار خاطئ', p: 3 }
+      ]},
+      { id: 'w36', s: 5, max: 3, text: 'في خلاف مع زوجك، قام بضربك (ضربًا غير مبرح):', opts: [
+        { t: 'لا بأس', p: 3 },
+        { t: 'هذا ظلم لي ويجب أن أتخذ موقفًا', p: 1 },
+        { t: 'أعتبر هذا نهاية العلاقة', p: 0 }
+      ]},
+      { id: 'w37', s: 5, max: 4, multi: true, text: 'أي حالة من هذه الحالات يمكن للزوجة أن تطلب الطلاق؟', opts: [
+        { k: 'love', t: 'لم يعد هناك حب في العلاقة' },
+        { k: 'poly', t: 'يفكر في الزواج من امرأة أخرى' },
+        { k: 'harm', t: 'لا يجوز طلب الطلاق إلا من ضرر حقيقي' }
+      ]},
+      { id: 'w38', s: 5, max: 2, text: 'المطلقة غالبًا ما تكون:', opts: [
+        { t: 'امرأة فشلت في التودد لزوجها', p: 2 },
+        { t: 'امرأة غير محظوظة', p: 1 },
+        { t: 'امرأة منحتها الحياة فرصة أخرى', p: 0 }
+      ]},
+
+      // S6 (14)
+      { id: 'w39', s: 6, max: 4, text: 'الاستقلالية:', opts: [
+        { t: 'أرغب في أن أكون مستقلة ماديًا كي أضمن عدم احتقاري من طرف الزوج', p: 0, redFlag: 'السعي للاستقلالية المادية خوفًا من احتقار الزوج بدل الثقة بنظام التوازن الشرعي (س39)' },
+        { t: 'لا أرى أني بحاجة لأن أكون مستقلة', p: 4 }
+      ]},
+      { id: 'w40', s: 6, max: 4, text: 'الفكر النسوي هو:', opts: [
+        { t: 'تحرير للمرأة من العبودية والظلم', p: 0, redFlag: 'اعتبار الفكر النسوي تحريرًا للمرأة من الظلم (س40)' },
+        { t: 'فكر خطير يدمر المجتمع المسلم', p: 4 },
+        { t: 'لا أعلم', p: 1 }
+      ]},
+      { id: 'w41', s: 6, max: 3, text: 'المرأة اليوم:', opts: [
+        { t: 'نالت حقوقها المهضومة', p: 0 },
+        { t: 'تعرضت للظلم بسبب خروجها من بيتها', p: 3 },
+        { t: 'لا أعلم', p: 1 }
+      ]},
+      { id: 'w42', s: 6, max: 3, text: 'التعدد:', opts: [
+        { t: 'شريعة ربانية لها شروطها وغاياتها وهي حل لكثير من مشاكل المجتمع', p: 3 },
+        { t: 'التعدد كان قبل الإسلام وجاء الإسلام لتقنينه بأربع، واليوم لم نعد بحاجة إليه', p: 0, warn: 'رفض الحاجة المعاصرة لتشريع التعدد يُعد تنبيهًا منهجيًا يستحق المراجعة (س42).' },
+        { t: 'لا أعلم', p: 1 }
+      ]}
+    ]
+  },
+
+  men: {
+    id: 'men',
+    title: 'مقياس جاهزية الرجل للقوامة والزواج',
+    maxScore: 112,
+    sections: [
+      { id: 1, name: 'القسم الأول: فهم القوامة والرجولة', max: 18 },
+      { id: 2, name: 'القسم الثاني: القوامة المالية والإنفاق وتفريغ الزوجة', max: 18 },
+      { id: 3, name: 'القسم الثالث: قائد لا طاغية والرفق بالقوارير', max: 26 },
+      { id: 4, name: 'القسم الرابع: السكن والمؤانسة والغيرة والحماية', max: 18 },
+      { id: 5, name: 'القسم الخامس: الأبوة وبناء الهرم الأسري', max: 16 },
+      { id: 6, name: 'القسم السادس: الدين والأخلاق وتوازن القوى', max: 16 }
+    ],
+    tiers: [
+      { min: 85, cls: 't-green', name: 'مؤهل بامتياز للقوامة (قائد راشد ورفيق)', advice: 'يجمع بين جدية المسؤولية والإنفاق والغيرة وبين الرفق بالقوارير والوازع الديني. نموذج سليم لبناء أسرة مستقرة.' },
+      { min: 70, cls: 't-green', name: 'مؤهل بدرجة جيدة جدًا (مع جوانب للتطوير)', advice: 'الأساس سليم ومطمئن، مع بعض المهارات السلوكية أو التنبيهات التي يُنصح بتقويتها قبل العقد.' },
+      { min: 55, cls: 't-orange', name: 'جاهزية متوسطة (يحتاج تأهيلًا ومراجعة)', advice: 'يظهر تذبذب بين القوامة والرفق؛ راجع المحاور الأقل درجة لتمييز هل الخلل في ضعف المسؤولية أم في شدة الطبع.' },
+      { min: 40, cls: 't-red', name: 'غير جاهز حاليًا (خلل جوهري في القوامة أو الرفق)', advice: 'وجود مؤشرات خطيرة إما نحو التفريط في النفقة/الدين/الغيرة أو نحو القسوة والطغيان؛ يجب الإصلاح الجاد قبل الإقدام على الزواج.' },
+      { min: 0,  cls: 't-red', name: 'تعارض جذري مع نموذج القوامة والرفق', advice: 'افتقار واضح لمقومات القيادة الأسرية والأخلاقية المطلوبة في هذا المنهج.' }
+    ],
+    questions: [
+      // S1 (18)
+      { id: 'm1', s: 1, max: 3, text: 'كيف ترى طبيعة العلاقة الزوجية؟', opts: [
+        { t: 'علاقة قوامة وتكامل أتحمل فيها مسؤولية القيادة والرعاية', p: 3 },
+        { t: 'شراكة أفقية متساوية في كل قرار وكل مهمة', p: 1 },
+        { t: 'سيطرة مطلقة للرجل يأمر فيها بلا مراعاة', p: 0 }
+      ]},
+      { id: 'm2', s: 1, max: 3, text: 'كيف تفهم أفضلية الرجل بالقوامة؟', opts: [
+        { t: 'تكليف ومسؤولية سيحاسبني الله عليها وليست سببًا للتكبر', p: 3 },
+        { t: 'امتياز يثبت أنني خير من زوجتي عند الله', p: 0 },
+        { t: 'لا أرى وجود تفاضل أصلًا بين الرجل والمرأة', p: 0 }
+      ]},
+      { id: 'm3', s: 1, max: 3, text: 'ما موقفك من مشاورة زوجتك في قرارات الأسرة؟', opts: [
+        { t: 'أستمع لرأيها باحترام وأشاورها تطييبًا لخاطرها ثم أتحمل القرار النهائي', p: 3 },
+        { t: 'لا أشاورها أبدًا لأن المشاورة تُضعف هيبة الرجل', p: 1 },
+        { t: 'لا أتخذ أي قرار إلا بموافقتها وتوقيعها', p: 0 }
+      ]},
+      { id: 'm4', s: 1, max: 4, text: 'عند اختلاف الرأي مع زوجتك في أمر أسري مهم:', opts: [
+        { t: 'أسمعها برفق وأشرح لها وجهة نظري ثم أحسم القرار بما أراه أصلح للأسرة', p: 4 },
+        { t: 'أتنازل لها دائمًا حتى أتجنب المشاكل والصداع', p: 1, warn: 'التنازل الدائم لتجنب الخلاف يؤدي إلى "الهرم الأسري المقلوب" وانسحاب الأب (س4).' },
+        { t: 'أفرض رأيي بحدة وأمنعها من النقاش تمامًا', p: 0, warn: 'منع الحوار وفرض الرأي بحدة مؤشر على الطغيان لا القيادة الراشدة (س4).' }
+      ]},
+      { id: 'm5', s: 1, max: 2, text: 'هل لديك رؤية وهدف واضح تسعى لبنائه وتدعمك فيه زوجتك؟', opts: [
+        { t: 'نعم، عندي مشروع واضح في ديني وعملي وبناء أسرتي', p: 2 },
+        { t: 'لم أحدد هدفي بعد وأعيش يومي بيومه', p: 1 },
+        { t: 'أريد زوجة تدبر حياتي وتدفعني للأمام', p: 0 }
+      ]},
+      { id: 'm6', s: 1, max: 3, text: 'كيف تنظر لطريق الزواج وبناء العاطفة؟', opts: [
+        { t: 'الدخول من الباب عبر الولي وبناء الحب داخل الزواج', p: 3 },
+        { t: 'لا مانع من علاقة تعارف عاطفية طويلة قبل الخطبة', p: 0 },
+        { t: 'الزواج مسؤولية ثقيلة والعزوبية أريح', p: 0 }
+      ]},
+
+      // S2 (18)
+      { id: 'm7', s: 2, max: 4, text: 'من المسؤول عن الإنفاق وتأمين المسكن وتكاليف الحياة؟', opts: [
+        { t: 'أنا وحدي بالكامل، وأكدح لأكفي زوجتي وأبنائي', p: 4 },
+        { t: 'أنا في الأساس، لكن أتوقع منها المساهمة إن كانت تعمل', p: 1 },
+        { t: 'نتقاسم المصاريف بيننا بالتساوي', p: 0, redFlag: 'اشتراط تقاسم النفقة أو التهرب من مسؤولية الإنفاق الكامل (س7)' }
+      ]},
+      { id: 'm8', s: 2, max: 4, text: 'ما موقفك من عمل زوجتك خارج البيت؟', opts: [
+        { t: 'الأصل أن تتفرغ لبيتها وأولادها وأكفيها أنا همّ الرزق', p: 4 },
+        { t: 'لا أمانع إن كان عملًا آمنًا من البيت لا يضر بالأسرة', p: 2 },
+        { t: 'أفضّل امرأة موظفة لتساعدني في أعباء المعيشة', p: 0, redFlag: 'تفضيل الزوجة الموظفة لأجل راتبها وتفريط في تفريغها للبيت (س8)' }
+      ]},
+      { id: 'm9', s: 2, max: 3, text: 'إذا احتاجت زوجتك مالًا لاحتياجاتها الشخصية بالمعروف:', opts: [
+        { t: 'أعطيها بسخاء وطيب نفس دون أن أشعرها بالمنة', p: 3 },
+        { t: 'أعطيها بعد تدقيق ومحاسبة على كل درهم', p: 1 },
+        { t: 'أرى أن عليها أن تجد مصدر دخل لنفسها', p: 0 }
+      ]},
+      { id: 'm10', s: 2, max: 3, text: 'ما مدى جاهزيتك العملية والمالية لتحمل مسؤولية بيت؟', opts: [
+        { t: 'لدي دخل مستقر أو سعي جاد وخطة واضحة لتحمل النفقة', p: 3 },
+        { t: 'أعتمد جزئيًا على مساعدة أهلي مؤقتًا ريثما أستقر', p: 1 },
+        { t: 'ليس لدي عمل ولا خطة واضحة وأنتظر أن تتيسر وحدها', p: 0 }
+      ]},
+      { id: 'm11', s: 2, max: 2, text: 'كيف توازن بين برّ والديك والإنفاق على زوجتك وأبنائك؟', opts: [
+        { t: 'أوفي بيتي حقه الواجب أولًا ثم أبرّ والديّ وأكرمهما بسخاء', p: 2 },
+        { t: 'أنفق على أهلي ولو على حساب الحاجات الأساسية لزوجتي', p: 0 },
+        { t: 'أقطع صلتي المالية بأهلي تمامًا بعد الزواج', p: 0 }
+      ]},
+      { id: 'm12', s: 2, max: 2, text: 'كيف تنظر لمستوى لباس زوجتك وزينتها وظهورها الاجتماعي؟', opts: [
+        { t: 'أحرص أن تكون في عيش ومنظر لائق بكرامتها وببيئتها حسب وسعي', p: 2 },
+        { t: 'يكفيها الحد الأدنى من الطعام والكسوة فقط', p: 0 },
+        { t: 'أرهق نفسي بالديون لأجل المظاهر والتفاخر أمام الناس', p: 1 }
+      ]},
+
+      // S3 (26)
+      { id: 'm13', s: 3, max: 3, text: 'كيف يكون أسلوبك المعتاد داخل البيت مع زوجتك؟', opts: [
+        { t: 'مبتسمًا لين الجانب أجمع بين الهيبة والرحمة والملاطفة', p: 3 },
+        { t: 'جادًا أغلب الوقت قليل الحديث لحفظ الهيبة', p: 1 },
+        { t: 'عابسًا لا أكلمها إلا بالأوامر والنواهي و«لِمَ وكيف»', p: 0 }
+      ]},
+      { id: 'm14', s: 3, max: 4, text: 'كيف تتعامل مع تقلبات مزاج الزوجة وأخطائها اليومية البسيطة؟', opts: [
+        { t: 'أتفهم طبيعتها العاطفية وأتغافل عن نحو ثلث الهفوات بالرفق', p: 4 },
+        { t: 'أحاسبها على كل خطأ صغير لتتعلم الانضباط', p: 1 },
+        { t: 'أنفجر غضبًا وأحوّل أي تقصير إلى مشكلة كبيرة', p: 0 }
+      ]},
+      { id: 'm15', s: 3, max: 4, text: 'عند الغضب الشديد في خلاف مع زوجتك، ما موقفك من السب والشتم؟', opts: [
+        { t: 'أضبط لساني تمامًا ولا أستبيح شتمها أو إهانتها مهما غضبت', p: 4 },
+        { t: 'قد تفلت مني كلمات قاسية أحيانًا ثم أندم وأعتذر', p: 1 },
+        { t: 'أرى أن السب والإهانة أمر طبيعي عند غضب الرجل', p: 0, redFlag: 'استباحة السب والشتم والإهانة عند الغضب (س15)' }
+      ]},
+      { id: 'm16', s: 3, max: 4, text: 'ما موقفك من ضرب الزوجة؟', opts: [
+        { t: 'أرفض العدوان والضرب المبرح تمامًا، ولا أجعله وسيلة للتعامل وأقتدي بـ«خيركم لأهله»', p: 4 },
+        { t: 'لا أستخدمه إلا إذا وصلت لمرحلة النشوز واستنفدت الوعظ والهجر وبضوابطه غير المبرحة', p: 3 },
+        { t: 'أرى أن الضرب وسيلة عادية لتأديب الزوجة كلما أغضبتني أو خالفتني', p: 0, redFlag: 'اعتبار الضرب وسيلة عادية عند الغضب أو الخلاف (س16)' }
+      ]},
+      { id: 'm17', s: 3, max: 3, text: 'ما موقفك من ترفيه زوجتك وخروجها معك أو لزيارة أهلها؟', opts: [
+        { t: 'أحرص على إدخال السرور عليها وإخراجها بالمعروف حتى لا يموت نشاطها', p: 3 },
+        { t: 'أخرجها في النادر فقط عند الضرورة القصوى', p: 1 },
+        { t: 'أرى أن عليها البقاء بين أربعة جدران طوال الوقت كالسجن', p: 0 }
+      ]},
+      { id: 'm18', s: 3, max: 3, text: 'إذا أخطأتَ خطأً واضحًا ونبهتك زوجتك بلباقة:', opts: [
+        { t: 'أتقبل النصح برحابة صدر وأشكرها وأصحح خطئي', p: 3 },
+        { t: 'أتضايق في البداية لكن أراجع نفسي لاحقًا', p: 2 },
+        { t: 'أرفض النصيحة تمامًا لأن القوامة تعني أن الرجل لا يُراجَع', p: 0 }
+      ]},
+      { id: 'm19', s: 3, max: 2, text: 'إذا كنتَ مواظبًا على نوافل وقيام ليل وزهد، كيف تتعامل مع زوجتك؟', opts: [
+        { t: 'أشجعها بلطف وأراعي طاقتها ورخصها دون إرهاق أو تنفير', p: 2 },
+        { t: 'أعاتبها باستمرار إن لم تصل لمستواي في النوافل', p: 1 },
+        { t: 'أُلزمها بنفس جدولي التعبدي الزائد عن الفرائض', p: 0 }
+      ]},
+      { id: 'm20', s: 3, max: 3, text: 'إذا فترت مشاعرك تجاه زوجتك أو كرهتَ فيها طبعًا:', opts: [
+        { t: 'أبقى على العشرة بالمعروف ولا أظلمها وأصبر لعل الله يجعل فيها خيرًا كثيرًا', p: 3 },
+        { t: 'أهملها وأتوقف عن إكرامها حتى تتغير', p: 1 },
+        { t: 'أضيّق عليها وأؤذيها حتى تطلب الفراق', p: 0, redFlag: 'استباحة ظلم الزوجة أو إيذائها عند فتور المشاعر (س20)' }
+      ]},
+
+      // S4 (18)
+      { id: 'm21', s: 4, max: 3, text: 'كيف تدير وقتك بين أصدقائك والمقاهي وبين زوجتك؟', opts: [
+        { t: 'أوازن بعقل وأعطي زوجتي حقها من المؤانسة والصحبة ولا أتركها للوحدة', p: 3 },
+        { t: 'أقضي أغلب أمسياتي مع أصدقائي لأن البيت للراحة والنوم فقط', p: 0 },
+        { t: 'أقطع أصدقائي تمامًا وألازم البيت طوال اليوم', p: 1 }
+      ]},
+      { id: 'm22', s: 4, max: 3, text: 'كيف تنظر إلى جهد زوجتك في الطبخ والترتيب وتربية الأطفال؟', opts: [
+        { t: 'عمل عظيم ومشرف تصنع به الإنسان وأشكرها عليه وأقدّر تعبها', p: 3 },
+        { t: 'هو واجبها العادي ولا يحتاج شكرًا أو ثناءً', p: 1 },
+        { t: 'أراه عملًا بسيطًا وأصفها أحيانًا بـ«مجرد ربة بيت»', p: 0 }
+      ]},
+      { id: 'm23', s: 4, max: 4, text: 'ما موقفك من حجاب زوجتك وعملها أو تواجدها في بيئة مختلطة؟', opts: [
+        { t: 'أغار عليها غيرة شرعية معتدلة، وأحرص على سترها وصيانتها من الاختلاط والتزامل', p: 4 },
+        { t: 'أترك لها حرية اللباس والاختلاط كاملة فهذا شأن شخصي', p: 0, redFlag: 'انعدام الغيرة الشرعية والقبول بالتبرج والاختلاط (س23)' },
+        { t: 'أشك فيها باستمرار وأراقبها بسوء ظن دون سبب', p: 1 }
+      ]},
+      { id: 'm24', s: 4, max: 3, text: 'كيف تتعامل مع حاجة زوجتك العاطفية للكلام الطيب والتودد؟', opts: [
+        { t: 'أحرص على التعبير عن محبتي وثنائي عليها وإشعارها بقيمتها وأنوثتها', p: 3 },
+        { t: 'أعبّر بالإنفاق فقط وأرى الكلام العاطفي غير ضروري للرجل', p: 1 },
+        { t: 'أستخف بمشاعرها وأسخر من حساسيتها العاطفية', p: 0 }
+      ]},
+      { id: 'm25', s: 4, max: 2, text: 'كيف تكون علاقتك بأهل زوجتك (والديها وإخوتها)؟', opts: [
+        { t: 'أحترمهم وأصلهم بالمعروف وأحفظ مكانتهم كجزء من صِهري وأسرتي', p: 2 },
+        { t: 'أتعامل معهم ببرود وأمنعها من زيارتهم بلا سبب معتبر', p: 0 },
+        { t: 'أسمح لهم بالتدخل في كل تفاصيل بيتي وقراراتي', p: 1 }
+      ]},
+      { id: 'm26', s: 4, max: 3, text: 'إذا وقع خلاف بينك وبين زوجتك، كيف تحفظ كرامتها؟', opts: [
+        { t: 'أحل الخلاف داخل البيت ولا أفشي أسرارها ولا أهينها أمام أهلي أو أبنائي', p: 3 },
+        { t: 'قد أشتكي منها لأهلي وأصدقائي لأفرغ غضبي', p: 1 },
+        { t: 'أوبخها وأقلل من شأنها أمام الآخرين لتنضبط', p: 0 }
+      ]},
+
+      // S5 (16)
+      { id: 'm27', s: 5, max: 4, text: 'ما دورك التربوي مع الأبناء داخل الأسرة؟', opts: [
+        { t: 'أنا رأس الهرم وقدوة أبنائي أجمع لهم بين الهيبة والحب والتوجيه والمتابعة', p: 4 },
+        { t: 'أترك التربية بالكامل للأم ويكفيني أنني أوفر المال', p: 1 },
+        { t: 'أترك الأبناء يقررون ما يشاؤون حتى لا أضغط عليهم', p: 0 }
+      ]},
+      { id: 'm28', s: 5, max: 3, text: 'كيف تدعم دور زوجتك التربوي أمام الأبناء؟', opts: [
+        { t: 'أعزز احترامهم لأمهم ولا أكسر كلمتها أمامهم وأساندها بصفتها المديرة التنفيذية للبيت', p: 3 },
+        { t: 'أصحح لها أخطاءها وأنتقدها أمام الأبناء مباشرة', p: 0 },
+        { t: 'أنحاز للأبناء ضدها لأكسب محبتهم', p: 0 }
+      ]},
+      { id: 'm29', s: 5, max: 3, text: 'ما موقفك من وضع طفلك الرضيع في الحضانة لتعمل زوجتك؟', opts: [
+        { t: 'أرفض ذلك ما دمت قادرًا؛ فأول حق لطفلي أمّ متفرغة له لا حضانة', p: 3 },
+        { t: 'لا بأس إن كانت الحضانة راقية وراتب الزوجة جيدًا', p: 0 },
+        { t: 'أترك القرار لها وحدها ولا أتدخل', p: 1 }
+      ]},
+      { id: 'm30', s: 5, max: 4, text: 'ما موقفك من القيادة الدينية في بيتك (الصلاة، القرآن، الأخلاق)؟', opts: [
+        { t: 'ألتزم بصلاتي وأقيم شعائر الله في بيتي قدوةً لأهلي وأبنائي', p: 4 },
+        { t: 'أصلي وحدي لكن لا أرى أن لي دورًا في توجيه أهلي دينيًا', p: 1 },
+        { t: 'أنا مقصر في الفرائض ولا ألتزم بالصلاة بانتظام', p: 0, redFlag: 'التفريط في الصلاة والقيادة الدينية في البيت (س30)' }
+      ]},
+      { id: 'm31', s: 5, max: 2, text: 'ما نظرتك للإنجاب وبناء الذرية؟', opts: [
+        { t: 'أحب الذرية الصالحة وأراها امتدادًا وبركة وأتحمل أعباء تربيتها', p: 2 },
+        { t: 'أكتفي بطفل واحد أو أؤجل الإنجاب طويلًا لأجل الرفاهية', p: 1 },
+        { t: 'لا أريد الإنجاب أصلًا', p: 0 }
+      ]},
+
+      // S6 (16)
+      { id: 'm32', s: 6, max: 4, text: 'ما الضابط الأقوى الذي يمنعك من ظلم زوجتك وأنت صاحب القوامة؟', opts: [
+        { t: 'خوفي من الله العلي الكبير واستحضار أنها أمانة في عنقي، ومكارم الأخلاق', p: 4 },
+        { t: 'خشية القوانين والمحاكم وكلام الناس فقط', p: 1, warn: 'الاعتماد على القانون وحده دون وازع ديني وأخلاقي داخلي يُضعف أمان الأسرة (س32).' },
+        { t: 'لا يحتاج الرجل إلى ضابط، فالمهم أن تطيعه هي', p: 0, warn: 'إنكار الحاجة لضابط يمنع ظلم الرجل مؤشر خطير على نزعة الاستبداد (س32).' }
+      ]},
+      { id: 'm33', s: 6, max: 4, text: 'ما موقفك من غض البصر والعلاقات العابرة عبر الهاتف أو الواقع؟', opts: [
+        { t: 'أحفظ بصري وقلبي وأصون عهد الزوجية؛ لأن العفة أساس استقرار البيت', p: 4 },
+        { t: 'أرى أن النظر أو الحديث العابر مع النساء لا يضر ما لم يصل للحرام الكبير', p: 0, redFlag: 'التساهل في غض البصر والعلاقات العابرة (س33)' },
+        { t: 'للرجل حرية أوسع في العلاقات خارج البيت ما دام ينفق', p: 0, redFlag: 'تبرير العلاقات المحرمة خارج إطار الزوجية (س33)' }
+      ]},
+      { id: 'm34', s: 6, max: 3, text: 'كيف تتعامل مع التهديد بالطلاق أو التعدد عند الخلافات؟', opts: [
+        { t: 'لا أستخدم الطلاق ولا التعدد سلاحًا لتخويف زوجتي أو ابتزازها', p: 3 },
+        { t: 'ألوّح بهما أحيانًا لأجبرها على السمع والطاعة', p: 0 },
+        { t: 'أستعجل الطلاق عند أول خلاف كبير', p: 0 }
+      ]},
+      { id: 'm35', s: 6, max: 2, text: 'إذا كانت زوجتك مريضة أو مرهقة، ما موقفك من مساعدتها في البيت؟', opts: [
+        { t: 'أساعدها تفضّلًا وإحسانًا واقتداءً بالنبي ﷺ دون أن أعدّ ذلك انتقاصًا من رجولتي', p: 2 },
+        { t: 'أطلب لها مساعدة من الخارج أو أهلها لكن لا أمد يدي لعمل البيت', p: 1 },
+        { t: 'أتركها تدبر أمرها وحدها لأن عمل البيت مهمتها دائمًا', p: 0 }
+      ]},
+      { id: 'm36', s: 6, max: 3, text: 'إذا وقع من زوجتك نشوز حقيقي ورفض للطاعة في المعروف:', opts: [
+        { t: 'أتدرج بحكمة: الوعظ الهادئ، ثم الهجر داخل البيت، ثم التحكيم إن استعصى الأمر', p: 3 },
+        { t: 'أستسلم لطلباتها فورًا وأتنازل عن حقي', p: 1 },
+        { t: 'أنفعل فورًا بالصراخ أو الطرد من البيت', p: 0 }
+      ]}
+    ]
+  }
+};
+
+/* =========================================================================
+   REFERENCE LIBRARY CONTENT (#3)
+   ========================================================================= */
+const LIBRARY_CARDS = [
+  {
+    title: '1. قواعد القوامة السبع',
+    html: `<ol>
+      <li><strong>الزواج قوامة وليس شراكة:</strong> العلاقة مبنية على قيادة مسؤولة وتكامل، لا على صراع 50/50.</li>
+      <li><strong>المرأة زوجة وليست شريكة:</strong> حين تفهم مكانتها كزوجة تنسجم مع وظائفها التي هي عمود الأسرة.</li>
+      <li><strong>القرار بينهما طاعة بالمعروف لا تفاهم على القرار:</strong> لاختلاف الأولويات وآليات التفكير، يكون القرار النهائي للرجل حسمًا للخلاف.</li>
+      <li><strong>مشاورة الزوجة فضل وخلق نبيل لا واجب وحق:</strong> القائد الحكيم يستمع لزوجته ويطيب خاطرها دون أن يفقد زمام القرار.</li>
+      <li><strong>الزوج سيد البيت لا شريك عمر فقط:</strong> هو المؤسس والمنفق والمسؤول الأول أمام الله.</li>
+      <li><strong>العلاقة هرمية لا أفقية:</strong> لا يصلح لأسرة واحدة قائدان متنازعان.</li>
+      <li><strong>الحب مودة ورحمة يجعلها الله، لا شرطًا في الزواج:</strong> الميثاق والاحترام وحسن العشرة هي التي تُنمّي المودة والرحمة وتصونها.</li>
+    </ol>`
+  },
+  {
+    title: '2. الخليفة وسكنه — مهام السكن الستة (الاستخلاف التكميلي)',
+    html: `<p>بينما كُلّف الرجل بـ<strong>الاستخلاف التأسيسي</strong> (السعي والإنفاق والبناء والحماية في الخارج)، خُلقت المرأة لـ<strong>الاستخلاف التكميلي</strong> في الداخل لتحقيق السكن والرحمة وبناء الإنسان، وتجتمع مهامه في ستة أركان:</p>
+    <ol>
+      <li><strong>الحاجة الغريزية:</strong> إعفاف الزوج وسكونه إليها في الحلال.</li>
+      <li><strong>العاطفة:</strong> إشاعة الدفء والحنان الذي يربط أركان الأسرة.</li>
+      <li><strong>الخدمة:</strong> مبدأ التخادم التكاملي (10 ساعات عمل للرجل في الخارج مقابل 10 ساعات للزوجة في الداخل).</li>
+      <li><strong>الحفظ:</strong> حفظ نفسها وبيته وماله وأبنائه في غيبته وحضوره.</li>
+      <li><strong>المؤانسة:</strong> السكن النفسي والألفة التي تمتص عناء الخارج.</li>
+      <li><strong>النسل:</strong> تربية الذرية الصالحة التي يصنع بها الإنسان الحضارة.</li>
+    </ol>`
+  },
+  {
+    title: '3. الهرم الأسري السليم والهرم المقلوب',
+    html: `<ul>
+      <li><strong>الهرم السليم:</strong> الأب في قمة الهرم (الهيبة + الحرص + القرار)، والأم في الوسط (المديرة التنفيذية التي تجمع الحنان وتُعزّز هيبة الأب)، والأبناء في القاعدة يعتدلون بين المحبة والانضباط.</li>
+      <li><strong>الهرم المقلوب:</strong> حين تتنازع الزوجة القوامة أو يتنازل الأب هربًا من الخلاف، تضعف الأم عاطفيًا أمام ضغط الأطفال، فيصعد <strong>الأبناء إلى قمة الهرم</strong> ويتحكمون في قرارات الأسرة، وينسحب الأب تدريجيًا إلى خارج البيت.</li>
+    </ul>`
+  },
+  {
+    title: '4. نموذج توازن القوى (BOF) — كيف حمى الله المرأة؟',
+    html: `<p>لم يجعل الإسلام القوامة سلطة مطلقة بلا ضابط، بل أودع في مقابل قوة الرجل الصلبة أربع قوى متكاملة تحمي المرأة دون حاجة لتحصين نفسها بالاستقلالية المادية:</p>
+    <ul>
+      <li><strong>القوة الناعمة:</strong> أنوثة المرأة وعاطفتها وحنانها وخدمتها التي تجعل أشد الرجال لينًا عندها.</li>
+      <li><strong>القوة الأخلاقية:</strong> المروءة والتربية ومكارم الأخلاق («إن أحبها أكرمها وإن كرهها لم يظلمها»).</li>
+      <li><strong>القوة الدينية:</strong> مراقبة الله واستحضار قوله تعالى: ﴿فَإِنْ أَطَعْنَكُمْ فَلَا تَبْغُوا عَلَيْهِنَّ سَبِيلًا إِنَّ اللَّهَ كَانَ عَلِيًّا كَبِيرًا﴾.</li>
+      <li><strong>القوة الاجتماعية:</strong> الولاية والمصاهرة والعرف ومكانة أهل الزوجة التي تحيط العلاقة بالصيانة والاحترام.</li>
+    </ul>`
+  },
+  {
+    title: '5. الأمومة والقرار في البيت مقابل النظام الرأسمالي',
+    html: `<ul>
+      <li><strong>في النظام الإسلامي المرأة أمّ، وفي النظام الرأسمالي يدٌ عاملة:</strong> أول حقوق الطفل أمّ متفرغة له لا حضانة تؤديها امرأة أخرى.</li>
+      <li><strong>الأصل القرار في البيت:</strong> ﴿وَقَرْنَ فِي بُيُوتِكُنَّ﴾ تشريف وتخفيف عن المرأة لتبني الإنسان، أما العمل الخارجي فاستثناء للضرورة يقدَّر بقدره وبضوابط الستر وعدم التزامل أو تضييع البيت.</li>
+      <li><strong>المال القيام:</strong> قوامة الرجل المالية وإنفاقه الكامل هو الضامن لتفريغ الزوجة؛ ومساهمة المرأة في النفقة تُنقص من القوامة بقدرها.</li>
+    </ul>`
+  },
+  {
+    title: '6. قائد لا طاغية — معالم الرفق بالقوارير (رويدك أنجشة)',
+    html: `<p>القوامة تكليف يُحاسَب عليه الرجل وليست تسلطًا ولا فخرًا (فالأفضلية الوظيفية لا تعني الخيرية عند الله، لأن الخيرية بالتقوى):</p>
+    <ul>
+      <li><strong>الرفق والتغافل:</strong> قبول نسبة الثلث من الهفوات والتقلبات العاطفية («استوصوا بالنساء فإن المرأة خلقت من ضلع»).</li>
+      <li><strong>البشاشة والمؤانسة:</strong> نبذ العبوس ولغة الأوامر الجافة، وعدم تركها وحيدة ليالي طويلة لأجل الأصحاب.</li>
+      <li><strong>حفظ اللسان واليد:</strong> تحريم السب والشتم والضرب العدواني («ليس أولئك بخياركم»، «خيركم خيركم لأهله»).</li>
+      <li><strong>الحماية من السجن المعنوي:</strong> إدخال السرور عليها وإخراجها بالمعروف، وعدم إرهاقها بنوافل فوق طاقتها.</li>
+    </ul>`
+  }
+];
+
+/* =========================================================================
+   APP STATE
+   ========================================================================= */
+let activeScaleId = null;
+let currentSectionIdx = 0; // 0..5
+let answers = {}; // { qId: optIndex } or for multi: { w37: ['harm', ...] }
+let otherText = {}; // { w5: '...' }
+let lastResult = null;
+
+function init() {
+  renderLibrary();
+  updateResumeButtons();
+  renderHistory();
+  renderCurrentResultEmpty();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + tab).classList.add('active');
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tab === 'home') updateResumeButtons();
+  if (tab === 'results') renderHistory();
+}
+
+function updateResumeButtons() {
+  ['women', 'men'].forEach(id => {
+    const key = id === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
+    const raw = localStorage.getItem(key);
+    const btn = document.getElementById('resume-' + id);
+    if (raw) {
+      try {
+        const d = JSON.parse(raw);
+        const count = Object.keys(d.answers || {}).length;
+        if (count > 0) {
+          btn.style.display = 'inline-flex';
+          btn.textContent = `استكمال الاختبار السابق (${count} إجابة محفوظة) ↺`;
+          return;
+        }
+      } catch (e) {}
+    }
+    btn.style.display = 'none';
+  });
+}
+
+/* =========================================================================
+   QUIZ FLOW & DRAFT PERSISTENCE
+   ========================================================================= */
+function startTest(scaleId, resume) {
+  activeScaleId = scaleId;
+  const draftKey = scaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
+  if (resume && localStorage.getItem(draftKey)) {
+    try {
+      const d = JSON.parse(localStorage.getItem(draftKey));
+      answers = d.answers || {};
+      otherText = d.otherText || {};
+      currentSectionIdx = Math.min(Math.max(Number(d.sectionIdx) || 0, 0), 5);
+      document.getElementById('eval-label').value = d.label || '';
+    } catch (e) {
+      answers = {}; otherText = {}; currentSectionIdx = 0;
+    }
+  } else {
+    answers = {};
+    otherText = {};
+    currentSectionIdx = 0;
+    document.getElementById('eval-label').value = '';
+    saveDraft();
+  }
+  document.getElementById('quiz-empty').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+  renderSection();
+  switchTab('quiz');
+}
+
+function resetCurrentTest() {
+  if (!activeScaleId) return;
+  if (!confirm('هل تريد مسح إجابات هذا الاختبار والبدء من جديد؟')) return;
+  const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
+  localStorage.removeItem(draftKey);
+  startTest(activeScaleId, false);
+  showToast('تم تصفير الاختبار');
+}
+
+function saveDraft() {
+  if (!activeScaleId) return;
+  const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
+  localStorage.setItem(draftKey, JSON.stringify({
+    answers,
+    otherText,
+    sectionIdx: currentSectionIdx,
+    label: document.getElementById('eval-label').value.trim()
+  }));
+}
+
+function renderSection() {
+  const scale = SCALES[activeScaleId];
+  const sec = scale.sections[currentSectionIdx];
+  const qs = scale.questions.filter(q => q.s === sec.id);
+
+  document.getElementById('quiz-title').textContent = scale.title;
+  document.getElementById('quiz-sec-name').textContent = sec.name;
+  document.getElementById('quiz-step-badge').textContent = `القسم ${currentSectionIdx + 1} من ${scale.sections.length}`;
+
+  const answeredCount = countAnswered(scale);
+  const pct = Math.round((answeredCount / scale.questions.length) * 100);
+  document.getElementById('quiz-progress').style.width = Math.max(pct, Math.round(((currentSectionIdx) / scale.sections.length) * 100)) + '%';
+
+  const wrap = document.getElementById('questions-wrap');
+  wrap.innerHTML = '';
+
+  qs.forEach(q => {
+    const qNumber = scale.questions.findIndex(x => x.id === q.id) + 1;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + q.id;
+
+    let html = `<div class="q-title"><span class="q-num">${qNumber}</span>${q.text}</div>`;
+    if (q.multi) html += `<div class="q-hint">يمكن اختيار إجابة واحدة أو أكثر</div>`;
+    html += `<div class="opt-list">`;
+
+    if (q.multi) {
+      const selArr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
+      q.opts.forEach((opt) => {
+        const checked = selArr.includes(opt.k);
+        html += `
+          <label class="opt-item ${checked ? 'selected' : ''}" onclick="toggleMulti('${q.id}', '${opt.k}', event)">
+            <input type="checkbox" ${checked ? 'checked' : ''} tabindex="-1">
+            <span>${opt.t}</span>
+          </label>`;
+      });
+    } else {
+      const selIdx = answers[q.id];
+      q.opts.forEach((opt, idx) => {
+        const checked = selIdx === idx;
+        html += `
+          <label class="opt-item ${checked ? 'selected' : ''}" onclick="selectSingle('${q.id}', ${idx})">
+            <input type="radio" name="${q.id}" ${checked ? 'checked' : ''} tabindex="-1">
+            <span>${opt.t}</span>
+          </label>`;
+        if (opt.other && checked) {
+          const val = (otherText[q.id] || '').replace(/"/g, '&quot;');
+          html += `<input type="text" class="other-input" placeholder="اكتب توضيحك هنا..." value="${val}" oninput="updateOtherText('${q.id}', this.value)">`;
+        }
+      });
+    }
+    html += `</div>`;
+    card.innerHTML = html;
+    wrap.appendChild(card);
+  });
+
+  document.getElementById('btn-prev').style.visibility = currentSectionIdx === 0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('btn-next');
+  if (currentSectionIdx === scale.sections.length - 1) {
+    nextBtn.textContent = 'عرض النتيجة النهائية ✓';
+    nextBtn.className = 'btn btn-green';
+  } else {
+    nextBtn.textContent = 'القسم التالي ←';
+    nextBtn.className = 'btn btn-primary';
+  }
+}
+
+function selectSingle(qId, idx) {
+  answers[qId] = idx;
+  saveDraft();
+  renderSection();
+}
+
+function toggleMulti(qId, key, ev) {
+  if (ev) ev.preventDefault();
+  let arr = Array.isArray(answers[qId]) ? [...answers[qId]] : [];
+  if (arr.includes(key)) arr = arr.filter(k => k !== key);
+  else arr.push(key);
+  answers[qId] = arr;
+  saveDraft();
+  renderSection();
+}
+
+function updateOtherText(qId, val) {
+  otherText[qId] = val;
+  saveDraft();
+}
+
+function countAnswered(scale) {
+  return scale.questions.filter(q => {
+    if (q.multi) return Array.isArray(answers[q.id]) && answers[q.id].length > 0;
+    return answers[q.id] !== undefined && answers[q.id] !== null;
+  }).length;
+}
+
+function validateCurrentSection() {
+  const scale = SCALES[activeScaleId];
+  const sec = scale.sections[currentSectionIdx];
+  const qs = scale.questions.filter(q => q.s === sec.id);
+  let firstMissing = null;
+
+  qs.forEach(q => {
+    const ok = q.multi
+      ? (Array.isArray(answers[q.id]) && answers[q.id].length > 0)
+      : (answers[q.id] !== undefined && answers[q.id] !== null);
+    const el = document.getElementById('card-' + q.id);
+    if (!ok) {
+      el.classList.add('missing');
+      if (!firstMissing) firstMissing = el;
+    } else {
+      el.classList.remove('missing');
+    }
+  });
+
+  if (firstMissing) {
+    firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('يرجى الإجابة عن جميع الأسئلة المحددة بالأحمر أولًا');
+    return false;
+  }
+  return true;
+}
+
+function prevSection() {
+  if (currentSectionIdx > 0) {
+    currentSectionIdx--;
+    saveDraft();
+    renderSection();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextSection() {
+  if (!validateCurrentSection()) return;
+  const scale = SCALES[activeScaleId];
+  if (currentSectionIdx < scale.sections.length - 1) {
+    currentSectionIdx++;
+    saveDraft();
+    renderSection();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    finishTest();
+  }
+}
+
+/* =========================================================================
+   3-LAYER SCORING ENGINE
+   ========================================================================= */
+function calculateResult(scaleId, ansMap, otherMap, label) {
+  const scale = SCALES[scaleId];
+  const secEarned = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  const redFlags = [];
+  const warnings = [];
+  const notes = [];
+  let totalEarned = 0;
+
+  scale.questions.forEach(q => {
+    let pts = 0;
+    if (q.multi) {
+      const sel = Array.isArray(ansMap[q.id]) ? ansMap[q.id] : [];
+      const hasLove = sel.includes('love');
+      const hasPoly = sel.includes('poly');
+      const hasHarm = sel.includes('harm');
+      if (hasHarm && !hasLove && !hasPoly) pts = 4;
+      else if (hasHarm && hasPoly && !hasLove) pts = 1;
+      else pts = 0;
+    } else {
+      const idx = ansMap[q.id];
+      const opt = q.opts[idx];
+      if (opt) {
+        pts = opt.p || 0;
+        if (opt.redFlag) redFlags.push(opt.redFlag);
+        if (opt.warn) warnings.push(opt.warn);
+        if (opt.note) {
+          const extra = (opt.other && otherMap && otherMap[q.id]) ? ` («${otherMap[q.id]}»)` : '';
+          notes.push(opt.note + extra);
+        }
+      }
+    }
+    secEarned[q.s] += pts;
+    totalEarned += pts;
+  });
+
+  const rawPct = Math.round((totalEarned / scale.maxScore) * 100);
+  let finalPct = rawPct;
+  let cappedReason = '';
+
+  if (redFlags.length >= 2 && finalPct > 54) {
+    finalPct = 54;
+    cappedReason = `تم تطبيق السقف الوقائي (54%) لوجود ${redFlags.length} خطوط حمراء جوهرية (النسبة الأولية قبل السقف: ${rawPct}%).`;
+  } else if (redFlags.length === 1 && finalPct > 74) {
+    finalPct = 74;
+    cappedReason = `تم تطبيق السقف الوقائي (74%) لوجود خط أحمر جوهري واحد (النسبة الأولية قبل السقف: ${rawPct}%).`;
+  }
+
+  // Tier lookup (if 0 red flags required for 85%+, cap logic already guarantees <=74 when redFlags>=1)
+  const tierObj = scale.tiers.find(t => finalPct >= t.min) || scale.tiers[scale.tiers.length - 1];
+
+  const sectionBreakdown = scale.sections.map(s => ({
+    id: s.id,
+    name: s.name,
+    earned: secEarned[s.id],
+    max: s.max,
+    pct: Math.round((secEarned[s.id] / s.max) * 100)
+  }));
+
+  return {
+    id: 'RES-' + Date.now(),
+    dateIso: new Date().toISOString(),
+    dateText: new Date().toLocaleString('ar-MA', { dateStyle: 'medium', timeStyle: 'short' }),
+    scaleId,
+    scaleTitle: scale.title,
+    label: label || (scaleId === 'women' ? 'تقييم توافق امرأة' : 'تقييم جاهزية رجل'),
+    totalEarned,
+    maxScore: scale.maxScore,
+    rawPct,
+    finalPct,
+    cappedReason,
+    tierName: tierObj.name,
+    tierCls: tierObj.cls,
+    advice: tierObj.advice,
+    redFlags,
+    warnings,
+    notes,
+    sections: sectionBreakdown
+  };
+}
+
+function finishTest() {
+  const label = document.getElementById('eval-label').value.trim();
+  const res = calculateResult(activeScaleId, answers, otherText, label);
+  lastResult = res;
+
+  // Save to local history
+  const hist = loadHistory();
+  hist.unshift(res);
+  localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(hist));
+
+  // Clear finished draft
+  const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
+  localStorage.removeItem(draftKey);
+
+  // Fire optional anonymous counter (silent, non-blocking)
+  sendAnonymousStats(res);
+
+  renderResultView(res);
+  renderHistory();
+  switchTab('results');
+  showToast('تم احتساب النتيجة وحفظها على جهازك ✓');
+}
+
+function sendAnonymousStats(res) {
+  if (!STATS_WEBHOOK_URL) return;
+  try {
+    const payload = {
+      testType: res.scaleId,
+      rawPct: res.rawPct,
+      finalPct: res.finalPct,
+      tier: res.tierName,
+      redFlagsCount: res.redFlags.length,
+      s1: res.sections[0]?.pct || 0,
+      s2: res.sections[1]?.pct || 0,
+      s3: res.sections[2]?.pct || 0,
+      s4: res.sections[3]?.pct || 0,
+      s5: res.sections[4]?.pct || 0,
+      s6: res.sections[5]?.pct || 0
+    };
+    fetch(STATS_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+/* =========================================================================
+   RENDER RESULTS, WHATSAPP COPY & PRINT
+   ========================================================================= */
+function renderCurrentResultEmpty() {
+  const hist = loadHistory();
+  if (hist.length > 0) {
+    lastResult = hist[0];
+    renderResultView(hist[0]);
+  } else {
+    document.getElementById('current-result-wrap').innerHTML = `
+      <div class="card" style="text-align:center;padding:30px 16px;">
+        <p style="color:var(--muted);margin-bottom:12px;">لا توجد نتيجة معروضة حاليًا. أكمل أحد الاختبارين لعرض التقرير التفصيلي.</p>
+        <button class="btn btn-primary" onclick="switchTab('home')">العودة للرئيسية</button>
+      </div>`;
+  }
+}
+
+function barColor(pct) {
+  if (pct >= 75) return '#15803d';
+  if (pct >= 55) return '#d97706';
+  return '#b91c1c';
+}
+
+function renderResultView(res) {
+  lastResult = res;
+  const r = 70;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (res.finalPct / 100) * circ;
+  const stroke = barColor(res.finalPct);
+
+  document.getElementById('print-meta').textContent = `${res.scaleTitle} • ${res.label} • ${res.dateText}`;
+
+  let alertsHtml = '';
+  if (res.redFlags.length > 0) {
+    alertsHtml += `
+      <div class="alert-box alert-red">
+        <h4>🚩 خطوط حمراء جوهرية تم رصدها (${res.redFlags.length}):</h4>
+        ${res.cappedReason ? `<p style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">${res.cappedReason}</p>` : ''}
+        <ul>${res.redFlags.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>`;
+  }
+  if (res.warnings.length > 0) {
+    alertsHtml += `
+      <div class="alert-box alert-warn">
+        <h4>⚠️ تنبيهات منهجية تحتاج حوارًا وتوضيحًا:</h4>
+        <ul>${res.warnings.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>`;
+  }
+  if (res.notes.length > 0) {
+    alertsHtml += `
+      <div class="alert-box alert-info">
+        <h4>ℹ️ ملاحظات إضافية:</h4>
+        <ul>${res.notes.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>`;
+  }
+
+  const axesHtml = res.sections.map(s => `
+    <div class="axis-row">
+      <div class="axis-top">
+        <span>${s.name}</span>
+        <span style="color:${barColor(s.pct)}">${s.pct}% (${s.earned}/${s.max})</span>
+      </div>
+      <div class="axis-bar">
+        <div class="axis-fill" style="width:${s.pct}%;background:${barColor(s.pct)};"></div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('current-result-wrap').innerHTML = `
+    <div class="card result-hero">
+      <div style="font-size:0.85rem;color:var(--muted);margin-bottom:6px;">${res.scaleTitle} • <strong>${escapeHtml(res.label)}</strong> • ${res.dateText}</div>
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="${r}" fill="none" stroke="#e7e2d7" stroke-width="14"></circle>
+          <circle cx="85" cy="85" r="${r}" fill="none" stroke="${stroke}" stroke-width="14"
+            stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
+        </svg>
+        <div class="gauge-text">
+          <span class="gauge-pct" style="color:${stroke}">${res.finalPct}%</span>
+          <span class="gauge-sub">${res.totalEarned} / ${res.maxScore} نقطة</span>
+        </div>
+      </div>
+      <div class="tier-badge ${res.tierCls}">${res.tierName}</div>
+      <p style="font-size:0.94rem;color:#334155;max-width:640px;margin:6px auto 0;">${res.advice}</p>
+      ${alertsHtml}
+      <div class="actions-grid no-print" style="justify-content:center;">
+        <button class="btn btn-green" onclick="copyWhatsApp()">📋 نسخ ملخص للواتساب</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ حفظ PDF / طباعة</button>
+        <button class="btn btn-outline" onclick="startTest('${res.scaleId}', false)">إعادة الاختبار</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--primary);font-size:1.05rem;margin-bottom:14px;">📊 التوزيع التفصيلي حسب المحاور الستة</h3>
+      ${axesHtml}
+    </div>`;
+}
+
+function copyWhatsApp() {
+  if (!lastResult) return;
+  const r = lastResult;
+  const lines = [
+    `*تقرير مقياس الخليفة وسكنه*`,
+    `📌 *الاختبار:* ${r.scaleTitle}`,
+    `🏷️ *التسمية:* ${r.label}`,
+    `🎯 *النتيجة النهائية:* ${r.finalPct}% (${r.totalEarned}/${r.maxScore})`,
+    `🏅 *الحكم العام:* ${r.tierName}`,
+    ``
+  ];
+  if (r.redFlags.length > 0) {
+    lines.push(`🚩 *الخطوط الحمراء (${r.redFlags.length}):*`);
+    r.redFlags.forEach(f => lines.push(`- ${f}`));
+    lines.push(``);
+  }
+  lines.push(`📊 *تفصيل المحاور:*`);
+  r.sections.forEach(s => lines.push(`• ${s.name}: ${s.pct}%`));
+  if (r.warnings.length > 0) {
+    lines.push(``);
+    lines.push(`⚠️ *تنبيهات للحوار:*`);
+    r.warnings.forEach(w => lines.push(`- ${w}`));
+  }
+  const text = lines.join('\n');
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('تم نسخ ملخص الواتساب بنجاح ✓'))
+      .catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('تم نسخ ملخص الواتساب بنجاح ✓');
+}
+
+/* =========================================================================
+   LOCAL HISTORY & DATA SAFETY (JSON / CSV EXPORT + IMPORT + REMINDER)
+   ========================================================================= */
+function loadHistory() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function renderHistory() {
+  const hist = loadHistory();
+  const wrap = document.getElementById('history-list');
+
+  // Backup reminder check (>= 3 saved evaluations & no backup in last 7 days)
+  const lastB = Number(localStorage.getItem(STORAGE_KEYS.LAST_BACKUP) || 0);
+  const needsBackup = hist.length >= 3 && (Date.now() - lastB > 7 * 24 * 3600 * 1000);
+  document.getElementById('backup-reminder').style.display = needsBackup ? 'flex' : 'none';
+
+  if (hist.length === 0) {
+    wrap.innerHTML = `<p style="font-size:0.88rem;color:var(--muted);">لا توجد تقييمات محفوظة بعد.</p>`;
+    return;
+  }
+
+  wrap.innerHTML = hist.map((item, idx) => `
+    <div class="history-item">
+      <div>
+        <div style="font-weight:800;color:var(--primary);font-size:0.94rem;">
+          ${escapeHtml(item.label)}
+          <span class="tier-badge ${item.tierCls}" style="font-size:0.75rem;padding:2px 9px;margin:0 6px;">${item.finalPct}%</span>
+          ${item.redFlags.length > 0 ? `<span style="color:var(--red);font-size:0.78rem;font-weight:700;">🚩 ${item.redFlags.length}</span>` : ''}
+        </div>
+        <div style="font-size:0.78rem;color:var(--muted);">${item.scaleTitle} • ${item.dateText}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="viewSaved(${idx})">عرض</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteSaved(${idx})">حذف</button>
+      </div>
+    </div>`).join('');
+}
+
+function viewSaved(idx) {
+  const hist = loadHistory();
+  if (hist[idx]) {
+    renderResultView(hist[idx]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function deleteSaved(idx) {
+  if (!confirm('حذف هذا التقييم من الجهاز؟')) return;
+  const hist = loadHistory();
+  hist.splice(idx, 1);
+  localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(hist));
+  renderHistory();
+  if (hist.length === 0) renderCurrentResultEmpty();
+  showToast('تم الحذف');
+}
+
+function exportJSON() {
+  const hist = loadHistory();
+  if (hist.length === 0) { showToast('لا توجد نتائج محفوظة للتصدير'); return; }
+  const blob = new Blob([JSON.stringify(hist, null, 2)], { type: 'application/json;charset=utf-8' });
+  downloadBlob(blob, `khalifa-scale-backup-${new Date().toISOString().slice(0,10)}.json`);
+  localStorage.setItem(STORAGE_KEYS.LAST_BACKUP, String(Date.now()));
+  renderHistory();
+  showToast('تم تنزيل النسخة الاحتياطية (JSON) ✓');
+}
+
+function exportCSV() {
+  const hist = loadHistory();
+  if (hist.length === 0) { showToast('لا توجد نتائج محفوظة للتصدير'); return; }
+  const headers = ['التاريخ', 'الاختبار', 'التسمية', 'النقاط', 'النسبة الأولية %', 'النسبة النهائية %', 'الحكم العام', 'عدد الخطوط الحمراء', 'محور1%', 'محور2%', 'محور3%', 'محور4%', 'محور5%', 'محور6%'];
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = hist.map(r => [
+    r.dateText, r.scaleTitle, r.label, `${r.totalEarned}/${r.maxScore}`, r.rawPct, r.finalPct, r.tierName, r.redFlags.length,
+    ...(r.sections || []).map(s => s.pct)
+  ].map(q).join(','));
+  const csv = '\uFEFF' + [headers.map(q).join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  downloadBlob(blob, `khalifa-scale-results-${new Date().toISOString().slice(0,10)}.csv`);
+  showToast('تم تنزيل ملف CSV بنجاح ✓');
+}
+
+function importJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      if (!Array.isArray(imported)) throw new Error('تنسيق غير صالح');
+      const current = loadHistory();
+      const ids = new Set(current.map(x => x.id));
+      const merged = [...imported.filter(x => x && x.id && !ids.has(x.id)), ...current];
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(merged));
+      renderHistory();
+      if (merged.length > 0) renderResultView(merged[0]);
+      showToast(`تم استيراد ${imported.length} تقييم بنجاح ✓`);
+    } catch (e) {
+      showToast('تعذر قراءة الملف: تأكد أنه ملف JSON صحيح');
+    }
+    ev.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================================================
+   REFERENCE LIBRARY RENDERER (#3)
+   ========================================================================= */
+function renderLibrary() {
+  const wrap = document.getElementById('library-wrap');
+  wrap.innerHTML = LIBRARY_CARDS.map((c, i) => `
+    <div class="acc-item ${i === 0 ? 'open' : ''}">
+      <button class="acc-head" onclick="this.parentElement.classList.toggle('open')">
+        <span>${c.title}</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">${c.html}</div>
+    </div>`).join('');
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+init();
+</script>
+</body>
+</html>
