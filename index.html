@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مقياس الخليفة وسكنه — تقييم التوافق للزواج</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f6f4ef;
@@ -28,7 +26,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    font-family: 'Segoe UI', 'SF Arabic', 'Noto Sans Arabic', 'Geeza Pro', Tahoma, Arial, system-ui, sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.7;
@@ -1206,12 +1204,14 @@ function resetCurrentTest() {
 function saveDraft() {
   if (!activeScaleId) return;
   const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
-  localStorage.setItem(draftKey, JSON.stringify({
-    answers,
-    otherText,
-    sectionIdx: currentSectionIdx,
-    label: document.getElementById('eval-label').value.trim()
-  }));
+  try {
+    localStorage.setItem(draftKey, JSON.stringify({
+      answers,
+      otherText,
+      sectionIdx: currentSectionIdx,
+      label: document.getElementById('eval-label').value.trim()
+    }));
+  } catch (e) {}
 }
 
 function renderSection() {
@@ -1446,26 +1446,30 @@ function finishTest() {
   const res = calculateResult(activeScaleId, answers, otherText, label);
   lastResult = res;
 
-  // Save to local history
-  const hist = loadHistory();
-  hist.unshift(res);
-  localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(hist));
+  // Save to local history (safe against restricted storage)
+  try {
+    const hist = loadHistory();
+    hist.unshift(res);
+    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(hist));
 
-  // Clear finished draft
-  const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
-  localStorage.removeItem(draftKey);
+    // Clear finished draft
+    const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
+    localStorage.removeItem(draftKey);
+  } catch (e) {}
 
-  // Fire optional anonymous counter (silent, non-blocking)
-  sendAnonymousStats(res);
-
+  // Render results immediately BEFORE any background network activity
   renderResultView(res);
   renderHistory();
   switchTab('results');
   showToast('تم احتساب النتيجة وحفظها على جهازك ✓');
+
+  // Fire optional anonymous counter strictly AFTER results screen renders (non-blocking, timeout-safe)
+  setTimeout(() => sendAnonymousStats(res), 0);
 }
 
 function sendAnonymousStats(res) {
-  if (!STATS_WEBHOOK_URL) return;
+  if (!STATS_WEBHOOK_URL || typeof fetch !== 'function') return;
+  let timer = null;
   try {
     const payload = {
       testType: res.scaleId,
@@ -1480,13 +1484,28 @@ function sendAnonymousStats(res) {
       s5: res.sections[4]?.pct || 0,
       s6: res.sections[5]?.pct || 0
     };
-    fetch(STATS_WEBHOOK_URL, {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    if (controller) {
+      timer = setTimeout(() => {
+        try { controller.abort(); } catch (e) {}
+      }, 3500);
+    }
+    const fetchOpts = {
       method: 'POST',
       mode: 'no-cors',
+      keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
-    }).catch(() => {});
-  } catch (e) {}
+    };
+    if (controller) fetchOpts.signal = controller.signal;
+    fetch(STATS_WEBHOOK_URL, fetchOpts)
+      .catch(() => {})
+      .finally(() => {
+        if (timer) clearTimeout(timer);
+      });
+  } catch (e) {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 /* =========================================================================
