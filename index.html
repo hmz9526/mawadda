@@ -395,7 +395,7 @@
   .bnav-btn span.ico { font-size: 1.2rem; line-height: 1.2; }
   .bnav-btn.active { color: var(--primary); background: var(--accent-soft); }
 
-  /* Toast */
+  /* Toast & Error Banner */
   .toast {
     position: fixed;
     top: 76px;
@@ -411,6 +411,18 @@
     z-index: 999;
     display: none;
   }
+  #js-error-box {
+    display: none;
+    background: #fee2e2;
+    color: #7f1d1d;
+    border: 1.5px solid #ef4444;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    direction: ltr;
+    text-align: left;
+  }
 
   @media (min-width: 700px) {
     .grid-2 { grid-template-columns: 1fr 1fr; }
@@ -420,7 +432,7 @@
   }
 
   @media print {
-    header, .bottom-nav, .no-print, .toast { display: none !important; }
+    header, .bottom-nav, .no-print, .toast, #js-error-box { display: none !important; }
     body { background: #fff; padding: 0; }
     main { max-width: 100%; padding: 0; }
     .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
@@ -451,6 +463,8 @@
 <div id="toast" class="toast"></div>
 
 <main>
+  <div id="js-error-box"></div>
+
   <!-- TAB 1: HOME -->
   <section id="view-home" class="view active">
     <div class="card hero">
@@ -588,10 +602,20 @@
 </nav>
 
 <script>
+window.onerror = function(msg, src, line) {
+  var box = document.getElementById('js-error-box');
+  if (box) {
+    box.style.display = 'block';
+    box.textContent = 'App Error (line ' + line + '): ' + msg;
+  }
+};
+
 /* =========================================================================
    OPTIONAL ANONYMOUS GOOGLE SHEET COUNTER
-   Paste your Apps Script Web App (/exec) URL below, or leave "" to run offline.
-   ===================================================================const STATS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwyqjo_5yrs_EaG53bD5JtCu6PN2aFSBA7-JwfiEPq0j4AqnkoK3jMRvX4RL0nAQu7g/exec";_URL = "";
+   Paste your Apps Script Web App (/exec) URL inside the quotes below,
+   or leave "" to run completely offline.
+   ========================================================================= */
+const STATS_WEBHOOK_URL = "";
 
 const STORAGE_KEYS = {
   HISTORY: 'khalifa_scale_history_v1',
@@ -875,7 +899,6 @@ const SCALES = {
       { min: 0,  cls: 't-red', name: 'تعارض جذري مع نموذج القوامة والرفق', advice: 'افتقار واضح لمقومات القيادة الأسرية والأخلاقية المطلوبة في هذا المنهج.' }
     ],
     questions: [
-      // القسم الأول (6 أسئلة — 20 نقطة)
       { id: 'm1', s: 1, max: 4, text: 'في نظرك، ما الأساس العملي الأنجح لإدارة القرارات اليومية والمصيرية داخل البيت؟', opts: [
         { t: 'الشراكة الكاملة والتوافق المتكافئ؛ فإذا لم نتفق نؤجل القرار حتى يقتنع الطرفان تمامًا.', p: 1, bias: 'tafrit' },
         { t: 'الحوار وسماع رأي الزوجة باحترام، مع حسم القرار النهائي للزوج إذا اختلف الرأيان.', p: 4 },
@@ -911,7 +934,6 @@ const SCALES = {
         { t: 'التعارف غير الرسمي عبر الهاتف أو محيط العمل لفترة قصيرة ثم التقدم للأهل عند الارتياح.', p: 0, bias: 'tafrit' }
       ]},
 
-      // القسم الثاني (6 أسئلة — 20 نقطة)
       { id: 'm7', s: 2, max: 4, text: 'في ظل غلاء المعيشة الحالي، ما الخيار الأقرب لقناعتك العملية عند تأسيس بيتك؟', opts: [
         { t: 'من الواقعي في هذا الزمن أن تعمل الزوجة ونتعاون في مصاريف البيت لتأمين مستوى معيشي مريح.', p: 0, bias: 'tafrit', redFlag: 'الاعتماد على مساهمة الزوجة وتقاسم النفقة بما يُنقص القوامة المالية (س7)' },
         { t: 'أتحمل الأساسيات وحدي، أما الكماليات وتحسين المستوى فبإمكانها العمل لتغطيتها إن أرادت.', p: 1, bias: 'tafrit' },
@@ -945,7 +967,6 @@ const SCALES = {
         { t: 'أُمسك زمام التخطيط المالي والادخار والاستثمار بنفسي، وأعطيها ما يكفي لتسيير مصاريف البيت اليومية بثقة.', p: 3 }
       ]},
 
-      // القسم الثالث (8 أسئلة — 26 نقطة)
       { id: 'm13', s: 3, max: 4, text: 'تكررت من زوجتك هفوات منزلية أو تقلبات مزاجية غير مقصودة رغم تنبيهك لها من قبل؛ كيف تتعامل معها؟', opts: [
         { t: 'أحاسبها وأذكّرها في كل مرة حتى ينضبط البيت ولا تتعود التهاون.', p: 1, bias: 'shidda' },
         { t: 'أصمت تمامًا ولا أضع قواعد في البيت أصلًا حتى لا أسبب توترًا أو زعلًا.', p: 1, bias: 'tafrit' },
@@ -989,7 +1010,6 @@ const SCALES = {
         { t: 'إذا كرهتها ولم تعد تسعدني فلا أُلزم نفسي بإكرامها، وأضيّق عليها حتى تطلب هي الخلع بدل أن أتحمل كلفة الطلاق.', p: 0, bias: 'shidda', redFlag: 'استباحة التضييق والظلم لإكراه الزوجة على الخلع أو الفراق عند فتور المشاعر (س20)' }
       ]},
 
-      // القسم الرابع (6 أسئلة — 18 نقطة)
       { id: 'm21', s: 4, max: 3, text: 'بعد الزواج، كيف ترى التوازن السليم بين سهراتك مع الأصدقاء/المقهى وبين جلوسك في البيت مع زوجتك؟', opts: [
         { t: 'أوازن بعقل: أخصّص لأصحابي وقتًا محدودًا وأعطي زوجتي حقها من الصحبة والمؤانسة حتى لا تشعر بالوحدة.', p: 3 },
         { t: 'المقهى والأصحاب متنفس يومي لا غنى عنه للرجل بعد تعب العمل، والزوجة لديها بيتها وهاتفها.', p: 0, bias: 'tafrit' },
@@ -1021,7 +1041,6 @@ const SCALES = {
         { t: 'أُشرك أهلها فورًا في المشكلة حتى يضعوا لها حدًا ويعرفوا تقصيرها.', p: 0, bias: 'shidda' }
       ]},
 
-      // القسم الخامس (5 أسئلة — 16 نقطة)
       { id: 'm27', s: 5, max: 4, text: 'ما تصورك العملي لدورك التربوي مع الأبناء عندما يكبرون ويكثر ضغط العمل عليك؟', opts: [
         { t: 'مهمتي الأساسية تأمين لقمة العيش والمدارس الجيدة، أما التربية والمتابعة اليومية فمسؤولية الأم بحكم تفرغها.', p: 1, bias: 'tafrit' },
         { t: 'أترك للأبناء حرية كبيرة في اختياراتهم اليومية ليتعلموا الاستقلالية وبناء شخصيتهم مبكرًا.', p: 0, bias: 'tafrit', warn: 'تفويض القرار للأبناء مبكرًا يقلب الهرم الأسري (س27).' },
@@ -1049,7 +1068,6 @@ const SCALES = {
         { t: 'لا أتحمس لفكرة الإنجاب وأفضل تأجيلها لسنوات طويلة أو الاكتفاء بحياتنا الزوجية.', p: 0, bias: 'tafrit' }
       ]},
 
-      // القسم السادس (5 أسئلة — 16 نقطة)
       { id: 'm32', s: 6, max: 4, text: 'برأيك، ما الضابط الحقيقي الأقوى الذي يحمي الزوجة من ظلم الزوج حين تكون بيده سلطة القوامة والمال؟', opts: [
         { t: 'وجود قوانين صارمة ومدونة أسرة رادعة تضمن للزوجة حقها وتردع أي تجاوز.', p: 1, bias: 'tafrit', warn: 'الرهان على القانون وحده دون القوة الدينية والأخلاقية يخالف نموذج توازن القوى BOF (س32).' },
         { t: 'امتلاك الزوجة لوظيفة واستقلالية مادية تجعلها غير محتاجة للزوج إذا أساء معاملتها.', p: 0, bias: 'tafrit' },
@@ -1155,24 +1173,26 @@ let otherText = {};
 let lastResult = null;
 
 function init() {
-  renderLibrary();
-  updateResumeButtons();
-  renderHistory();
-  renderCurrentResultEmpty();
+  try { renderLibrary(); } catch (e) {}
+  try { updateResumeButtons(); } catch (e) {}
+  try { renderHistory(); } catch (e) {}
+  try { renderCurrentResultEmpty(); } catch (e) {}
 }
 
 function showToast(msg) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+  window._toastTimer = setTimeout(function() { el.style.display = 'none'; }, 2800);
 }
 
 function switchTab(tab) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + tab).classList.add('active');
-  document.querySelectorAll('[data-tab]').forEach(b => {
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+  const target = document.getElementById('view-' + tab);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('[data-tab]').forEach(function(b) {
     b.classList.toggle('active', b.getAttribute('data-tab') === tab);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1181,10 +1201,11 @@ function switchTab(tab) {
 }
 
 function updateResumeButtons() {
-  ['women', 'men'].forEach(id => {
+  ['women', 'men'].forEach(function(id) {
     const key = id === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
     const raw = storeGet(key);
     const btn = document.getElementById('resume-' + id);
+    if (!btn) return;
     if (raw) {
       try {
         const d = JSON.parse(raw);
@@ -1243,8 +1264,8 @@ function saveDraft() {
   if (!activeScaleId) return;
   const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
   storeSet(draftKey, JSON.stringify({
-    answers,
-    otherText,
+    answers: answers,
+    otherText: otherText,
     sectionIdx: currentSectionIdx,
     label: document.getElementById('eval-label').value.trim()
   }));
@@ -1253,7 +1274,7 @@ function saveDraft() {
 function renderSection() {
   const scale = SCALES[activeScaleId];
   const sec = scale.sections[currentSectionIdx];
-  const qs = scale.questions.filter(q => q.s === sec.id);
+  const qs = scale.questions.filter(function(q) { return q.s === sec.id; });
 
   document.getElementById('quiz-title').textContent = scale.title;
   document.getElementById('quiz-sec-name').textContent = sec.name;
@@ -1266,8 +1287,8 @@ function renderSection() {
   const wrap = document.getElementById('questions-wrap');
   wrap.innerHTML = '';
 
-  qs.forEach(q => {
-    const qNumber = scale.questions.findIndex(x => x.id === q.id) + 1;
+  qs.forEach(function(q) {
+    const qNumber = scale.questions.findIndex(function(x) { return x.id === q.id; }) + 1;
     const card = document.createElement('div');
     card.className = 'q-card';
     card.id = 'card-' + q.id;
@@ -1278,7 +1299,7 @@ function renderSection() {
 
     if (q.multi) {
       const selArr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
-      q.opts.forEach((opt) => {
+      q.opts.forEach(function(opt) {
         const checked = selArr.includes(opt.k);
         html += `
           <label class="opt-item ${checked ? 'selected' : ''}" onclick="toggleMulti('${q.id}', '${opt.k}', event)">
@@ -1288,7 +1309,7 @@ function renderSection() {
       });
     } else {
       const selIdx = answers[q.id];
-      q.opts.forEach((opt, idx) => {
+      q.opts.forEach(function(opt, idx) {
         const checked = selIdx === idx;
         html += `
           <label class="opt-item ${checked ? 'selected' : ''}" onclick="selectSingle('${q.id}', ${idx})">
@@ -1325,8 +1346,8 @@ function selectSingle(qId, idx) {
 
 function toggleMulti(qId, key, ev) {
   if (ev) ev.preventDefault();
-  let arr = Array.isArray(answers[qId]) ? [...answers[qId]] : [];
-  if (arr.includes(key)) arr = arr.filter(k => k !== key);
+  let arr = Array.isArray(answers[qId]) ? answers[qId].slice() : [];
+  if (arr.includes(key)) arr = arr.filter(function(k) { return k !== key; });
   else arr.push(key);
   answers[qId] = arr;
   saveDraft();
@@ -1339,7 +1360,7 @@ function updateOtherText(qId, val) {
 }
 
 function countAnswered(scale) {
-  return scale.questions.filter(q => {
+  return scale.questions.filter(function(q) {
     if (q.multi) return Array.isArray(answers[q.id]) && answers[q.id].length > 0;
     return answers[q.id] !== undefined && answers[q.id] !== null;
   }).length;
@@ -1348,10 +1369,10 @@ function countAnswered(scale) {
 function validateCurrentSection() {
   const scale = SCALES[activeScaleId];
   const sec = scale.sections[currentSectionIdx];
-  const qs = scale.questions.filter(q => q.s === sec.id);
+  const qs = scale.questions.filter(function(q) { return q.s === sec.id; });
   let firstMissing = null;
 
-  qs.forEach(q => {
+  qs.forEach(function(q) {
     const ok = q.multi
       ? (Array.isArray(answers[q.id]) && answers[q.id].length > 0)
       : (answers[q.id] !== undefined && answers[q.id] !== null);
@@ -1407,7 +1428,7 @@ function calculateResult(scaleId, ansMap, otherMap, label) {
   let tafritLost = 0;
   let shiddaLost = 0;
 
-  scale.questions.forEach(q => {
+  scale.questions.forEach(function(q) {
     let pts = 0;
     if (q.multi) {
       const sel = Array.isArray(ansMap[q.id]) ? ansMap[q.id] : [];
@@ -1449,17 +1470,18 @@ function calculateResult(scaleId, ansMap, otherMap, label) {
     cappedReason = `تم تطبيق السقف الوقائي (74%) لوجود خط أحمر جوهري واحد (النسبة الأولية قبل السقف: ${rawPct}%).`;
   }
 
-  const tierObj = scale.tiers.find(t => finalPct >= t.min) || scale.tiers[scale.tiers.length - 1];
+  const tierObj = scale.tiers.find(function(t) { return finalPct >= t.min; }) || scale.tiers[scale.tiers.length - 1];
 
-  const sectionBreakdown = scale.sections.map(s => ({
-    id: s.id,
-    name: s.name,
-    earned: secEarned[s.id],
-    max: s.max,
-    pct: Math.round((secEarned[s.id] / s.max) * 100)
-  }));
+  const sectionBreakdown = scale.sections.map(function(s) {
+    return {
+      id: s.id,
+      name: s.name,
+      earned: secEarned[s.id],
+      max: s.max,
+      pct: Math.round((secEarned[s.id] / s.max) * 100)
+    };
+  });
 
-  // Diagnostic compass for Men when score < 85% or red flags exist
   let menDiagnosis = null;
   const totalBiasLost = tafritLost + shiddaLost;
   if (scaleId === 'men' && (finalPct < 85 || redFlags.length > 0) && totalBiasLost > 0) {
@@ -1468,46 +1490,53 @@ function calculateResult(scaleId, ansMap, otherMap, label) {
     if (tafritPct >= 60) {
       menDiagnosis = {
         title: 'ميل نحو التفريط في القوامة',
-        tafritPct,
-        shiddaPct,
+        tafritPct: tafritPct,
+        shiddaPct: shiddaPct,
         desc: 'أغلب النقاط المفقودة تتجه نحو نموذج الشراكة الأفقية أو التساهل في الإنفاق الكامل وحسم القرار أو الغيرة والقيادة الدينية.'
       };
     } else if (shiddaPct >= 60) {
       menDiagnosis = {
         title: 'ميل نحو الشدة وضعف الرفق',
-        tafritPct,
-        shiddaPct,
+        tafritPct: tafritPct,
+        shiddaPct: shiddaPct,
         desc: 'أغلب النقاط المفقودة تتجه نحو التشدد والعبوس أو ضعف الرفق بالقوارير وتضييق مساحة الشورى والرحمة النبوية.'
       };
     } else {
       menDiagnosis = {
         title: 'تذبذب بين التفريط والشدة',
-        tafritPct,
-        shiddaPct,
+        tafritPct: tafritPct,
+        shiddaPct: shiddaPct,
         desc: 'تظهر الإجابات خللًا مزدوجًا يجمع بين مواضع تفريط في المسؤولية والضوابط ومواضع شدة أو ضعف رفق في أسلوب التعامل.'
       };
     }
   }
 
+  let dateText = '';
+  try {
+    dateText = new Date().toLocaleString('ar-MA', { dateStyle: 'medium', timeStyle: 'short' });
+  } catch (e) {
+    dateText = new Date().toLocaleDateString();
+  }
+
   return {
     id: 'RES-' + Date.now(),
     dateIso: new Date().toISOString(),
-    dateText: new Date().toLocaleString('ar-MA', { dateStyle: 'medium', timeStyle: 'short' }),
-    scaleId,
+    dateText: dateText,
+    scaleId: scaleId,
     scaleTitle: scale.title,
     label: label || (scaleId === 'women' ? 'تقييم توافق امرأة' : 'تقييم جاهزية رجل'),
-    totalEarned,
+    totalEarned: totalEarned,
     maxScore: scale.maxScore,
-    rawPct,
-    finalPct,
-    cappedReason,
+    rawPct: rawPct,
+    finalPct: finalPct,
+    cappedReason: cappedReason,
     tierName: tierObj.name,
     tierCls: tierObj.cls,
     advice: tierObj.advice,
-    redFlags,
-    warnings,
-    notes,
-    menDiagnosis,
+    redFlags: redFlags,
+    warnings: warnings,
+    notes: notes,
+    menDiagnosis: menDiagnosis,
     sections: sectionBreakdown
   };
 }
@@ -1524,41 +1553,52 @@ function finishTest() {
   const draftKey = activeScaleId === 'women' ? STORAGE_KEYS.DRAFT_W : STORAGE_KEYS.DRAFT_M;
   storeRemove(draftKey);
 
-  sendAnonymousStats(res);
-
   renderResultView(res);
   renderHistory();
   switchTab('results');
   showToast('تم احتساب النتيجة وحفظها بنجاح ✓');
+
+  // Fire optional anonymous stats AFTER screen renders (non-blocking & timeout-safe)
+  sendAnonymousStats(res);
 }
 
 function sendAnonymousStats(res) {
+  const secs = res.sections || [];
   const payload = {
     testType: res.scaleId,
     rawPct: res.rawPct,
     finalPct: res.finalPct,
     tier: res.tierName,
-    redFlagsCount: res.redFlags.length,
-    s1: res.sections[0]?.pct || 0,
-    s2: res.sections[1]?.pct || 0,
-    s3: res.sections[2]?.pct || 0,
-    s4: res.sections[3]?.pct || 0,
-    s5: res.sections[4]?.pct || 0,
-    s6: res.sections[5]?.pct || 0
+    redFlagsCount: (res.redFlags || []).length,
+    s1: secs[0] ? secs[0].pct : 0,
+    s2: secs[1] ? secs[1].pct : 0,
+    s3: secs[2] ? secs[2].pct : 0,
+    s4: secs[3] ? secs[3].pct : 0,
+    s5: secs[4] ? secs[4].pct : 0,
+    s6: secs[5] ? secs[5].pct : 0
   };
   try {
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       google.script.run.logAnonymousStats(payload);
       return;
     }
-    if (STATS_WEBHOOK_URL) {
-      fetch(STATS_WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).catch(() => {});
+    if (!STATS_WEBHOOK_URL) return;
+    const opts = {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    };
+    let timer = null;
+    if (typeof AbortController !== 'undefined') {
+      const controller = new AbortController();
+      opts.signal = controller.signal;
+      timer = setTimeout(function() { controller.abort(); }, 3500);
     }
+    fetch(STATS_WEBHOOK_URL, opts)
+      .catch(function() {})
+      .finally(function() { if (timer) clearTimeout(timer); });
   } catch (e) {}
 }
 
@@ -1567,7 +1607,7 @@ function sendAnonymousStats(res) {
    ========================================================================= */
 function renderCurrentResultEmpty() {
   const hist = loadHistory();
-  if (hist.length > 0) {
+  if (hist.length > 0 && hist[0] && hist[0].sections) {
     lastResult = hist[0];
     renderResultView(hist[0]);
   } else {
@@ -1589,8 +1629,12 @@ function renderResultView(res) {
   lastResult = res;
   const r = 70;
   const circ = 2 * Math.PI * r;
-  const offset = circ - (res.finalPct / 100) * circ;
-  const stroke = barColor(res.finalPct);
+  const offset = circ - ((res.finalPct || 0) / 100) * circ;
+  const stroke = barColor(res.finalPct || 0);
+  const redFlags = res.redFlags || [];
+  const warnings = res.warnings || [];
+  const notes = res.notes || [];
+  const sections = res.sections || [];
 
   document.getElementById('print-meta').textContent = `${res.scaleTitle} • ${res.label} • ${res.dateText}`;
 
@@ -1611,30 +1655,31 @@ function renderResultView(res) {
         </div>
       </div>`;
   }
-  if (res.redFlags.length > 0) {
+  if (redFlags.length > 0) {
     alertsHtml += `
       <div class="alert-box alert-red">
-        <h4>🚩 خطوط حمراء جوهرية تم رصدها (${res.redFlags.length}):</h4>
+        <h4>🚩 خطوط حمراء جوهرية تم رصدها (${redFlags.length}):</h4>
         ${res.cappedReason ? `<p style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">${res.cappedReason}</p>` : ''}
-        <ul>${res.redFlags.map(x => `<li>${x}</li>`).join('')}</ul>
+        <ul>${redFlags.map(function(x) { return `<li>${x}</li>`; }).join('')}</ul>
       </div>`;
   }
-  if (res.warnings.length > 0) {
+  if (warnings.length > 0) {
     alertsHtml += `
       <div class="alert-box alert-warn">
         <h4>⚠️ تنبيهات منهجية تحتاج حوارًا وتوضيحًا:</h4>
-        <ul>${res.warnings.map(x => `<li>${x}</li>`).join('')}</ul>
+        <ul>${warnings.map(function(x) { return `<li>${x}</li>`; }).join('')}</ul>
       </div>`;
   }
-  if (res.notes && res.notes.length > 0) {
+  if (notes.length > 0) {
     alertsHtml += `
       <div class="alert-box alert-info">
         <h4>ℹ️ ملاحظات إضافية:</h4>
-        <ul>${res.notes.map(x => `<li>${x}</li>`).join('')}</ul>
+        <ul>${notes.map(function(x) { return `<li>${x}</li>`; }).join('')}</ul>
       </div>`;
   }
 
-  const axesHtml = res.sections.map(s => `
+  const axesHtml = sections.map(function(s) {
+    return `
     <div class="axis-row">
       <div class="axis-top">
         <span>${s.name}</span>
@@ -1643,7 +1688,8 @@ function renderResultView(res) {
       <div class="axis-bar">
         <div class="axis-fill" style="width:${s.pct}%;background:${barColor(s.pct)};"></div>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
   document.getElementById('current-result-wrap').innerHTML = `
     <div class="card result-hero">
@@ -1677,6 +1723,9 @@ function renderResultView(res) {
 function copyWhatsApp() {
   if (!lastResult) return;
   const r = lastResult;
+  const redFlags = r.redFlags || [];
+  const warnings = r.warnings || [];
+  const sections = r.sections || [];
   const lines = [
     `*تقرير مقياس «مودة ورحمة» للتوافق الزوجي*`,
     `📌 *الاختبار:* ${r.scaleTitle}`,
@@ -1688,24 +1737,24 @@ function copyWhatsApp() {
     lines.push(`🧭 *البوصلة التشخيصية:* ${r.menDiagnosis.title} (تفريط ${r.menDiagnosis.tafritPct}% / شدة ${r.menDiagnosis.shiddaPct}%)`);
   }
   lines.push(``);
-  if (r.redFlags.length > 0) {
-    lines.push(`🚩 *الخطوط الحمراء (${r.redFlags.length}):*`);
-    r.redFlags.forEach(f => lines.push(`- ${f}`));
+  if (redFlags.length > 0) {
+    lines.push(`🚩 *الخطوط الحمراء (${redFlags.length}):*`);
+    redFlags.forEach(function(f) { lines.push(`- ${f}`); });
     lines.push(``);
   }
   lines.push(`📊 *تفصيل المحاور:*`);
-  r.sections.forEach(s => lines.push(`• ${s.name}: ${s.pct}%`));
-  if (r.warnings.length > 0) {
+  sections.forEach(function(s) { lines.push(`• ${s.name}: ${s.pct}%`); });
+  if (warnings.length > 0) {
     lines.push(``);
     lines.push(`⚠️ *تنبيهات للحوار:*`);
-    r.warnings.forEach(w => lines.push(`- ${w}`));
+    warnings.forEach(function(w) { lines.push(`- ${w}`); });
   }
   const text = lines.join('\n');
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text)
-      .then(() => showToast('تم نسخ ملخص الواتساب بنجاح ✓'))
-      .catch(() => fallbackCopy(text));
+      .then(function() { showToast('تم نسخ ملخص الواتساب بنجاح ✓'); })
+      .catch(function() { fallbackCopy(text); });
   } else {
     fallbackCopy(text);
   }
@@ -1744,13 +1793,15 @@ function renderHistory() {
     return;
   }
 
-  wrap.innerHTML = hist.map((item, idx) => `
+  wrap.innerHTML = hist.map(function(item, idx) {
+    const rfLen = (item.redFlags || []).length;
+    return `
     <div class="history-item">
       <div>
         <div style="font-weight:800;color:var(--primary);font-size:0.94rem;">
           ${escapeHtml(item.label)}
-          <span class="tier-badge ${item.tierCls}" style="font-size:0.75rem;padding:2px 9px;margin:0 6px;">${item.finalPct}%</span>
-          ${item.redFlags.length > 0 ? `<span style="color:var(--red);font-size:0.78rem;font-weight:700;">🚩 ${item.redFlags.length}</span>` : ''}
+          <span class="tier-badge ${item.tierCls || 't-green'}" style="font-size:0.75rem;padding:2px 9px;margin:0 6px;">${item.finalPct}%</span>
+          ${rfLen > 0 ? `<span style="color:var(--red);font-size:0.78rem;font-weight:700;">🚩 ${rfLen}</span>` : ''}
         </div>
         <div style="font-size:0.78rem;color:var(--muted);">${item.scaleTitle} • ${item.dateText}</div>
       </div>
@@ -1758,7 +1809,8 @@ function renderHistory() {
         <button class="btn btn-outline btn-sm" onclick="viewSaved(${idx})">عرض</button>
         <button class="btn btn-danger btn-sm" onclick="deleteSaved(${idx})">حذف</button>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
 function viewSaved(idx) {
@@ -1793,14 +1845,17 @@ function exportCSV() {
   const hist = loadHistory();
   if (hist.length === 0) { showToast('لا توجد نتائج محفوظة للتصدير'); return; }
   const headers = ['التاريخ', 'الاختبار', 'التسمية', 'النقاط', 'النسبة الأولية %', 'النسبة النهائية %', 'الحكم العام', 'التشخيص', 'عدد الخطوط الحمراء', 'محور1%', 'محور2%', 'محور3%', 'محور4%', 'محور5%', 'محور6%'];
-  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const rows = hist.map(r => [
-    r.dateText, r.scaleTitle, r.label, `${r.totalEarned}/${r.maxScore}`, r.rawPct, r.finalPct, r.tierName,
-    r.menDiagnosis ? r.menDiagnosis.title : '',
-    r.redFlags.length,
-    ...(r.sections || []).map(s => s.pct)
-  ].map(q).join(','));
-  const csv = '\uFEFF' + [headers.map(q).join(','), ...rows].join('\n');
+  const q = function(v) { return `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`; };
+  const rows = hist.map(function(r) {
+    const base = [
+      r.dateText, r.scaleTitle, r.label, `${r.totalEarned}/${r.maxScore}`, r.rawPct, r.finalPct, r.tierName,
+      r.menDiagnosis ? r.menDiagnosis.title : '',
+      (r.redFlags || []).length
+    ];
+    const secPcts = (r.sections || []).map(function(s) { return s.pct; });
+    return base.concat(secPcts).map(q).join(',');
+  });
+  const csv = '\uFEFF' + [headers.map(q).join(',')].concat(rows).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   downloadBlob(blob, `mawadda-results-${new Date().toISOString().slice(0,10)}.csv`);
   showToast('تم تنزيل ملف CSV بنجاح ✓');
@@ -1810,13 +1865,14 @@ function importJSON(ev) {
   const file = ev.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => {
+  reader.onload = function() {
     try {
       const imported = JSON.parse(reader.result);
       if (!Array.isArray(imported)) throw new Error('تنسيق غير صالح');
       const current = loadHistory();
-      const ids = new Set(current.map(x => x.id));
-      const merged = [...imported.filter(x => x && x.id && !ids.has(x.id)), ...current];
+      const ids = new Set(current.map(function(x) { return x.id; }));
+      const added = imported.filter(function(x) { return x && x.id && !ids.has(x.id); });
+      const merged = added.concat(current);
       storeSet(STORAGE_KEYS.HISTORY, JSON.stringify(merged));
       renderHistory();
       if (merged.length > 0) renderResultView(merged[0]);
@@ -1845,18 +1901,22 @@ function downloadBlob(blob, filename) {
    ========================================================================= */
 function renderLibrary() {
   const wrap = document.getElementById('library-wrap');
-  wrap.innerHTML = LIBRARY_CARDS.map((c, i) => `
+  wrap.innerHTML = LIBRARY_CARDS.map(function(c, i) {
+    return `
     <div class="acc-item ${i === 0 ? 'open' : ''}">
       <button class="acc-head" onclick="this.parentElement.classList.toggle('open')">
         <span>${c.title}</span>
         <span class="acc-arrow">▼</span>
       </button>
       <div class="acc-body">${c.html}</div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
 function escapeHtml(s) {
-  return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  return String(s || '').replace(/[&<>"']/g, function(m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+  });
 }
 
 init();
